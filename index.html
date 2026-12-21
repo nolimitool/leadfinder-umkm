@@ -92,8 +92,11 @@ footer{color:#475569;text-align:center;padding:34px 20px;border-top:1px solid rg
 <div class=price>Rp49.000<small>/bulan</small></div>
 <ul><li>100 pencarian lead</li><li>Email & WhatsApp tiap bisnis</li><li>Export CSV tanpa batas</li><li>Semua kota di Indonesia</li><li>Batal kapan saja</li></ul>
 <input id=payemail type=email placeholder="Email kamu" style="width:100%;background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.3);border-radius:12px;padding:14px 16px;margin-bottom:12px">
-<a class=bigbtn href=# onclick="pay(event)">Bayar QRIS Rp49.000</a><p id=paymsg style="color:#94a3b8;font-size:14px"></p>
-<p style="color:#64748b;font-size:13px;margin:16px 0 0">QRIS, GoPay, ShopeePay, transfer bank. Aktivasi otomatis setelah pembayaran.</p>
+<a class=bigbtn href=# onclick="showQris(event)">Bayar QRIS Rp49.000</a><p id=paymsg style="color:#94a3b8;font-size:14px"></p>
+<div id=qrisbox style="display:none;margin-top:20px;background:#fff;border-radius:18px;padding:18px"><img src=/qris.jpg alt="QRIS DANA Bisnis Rp49.000" style="width:100%;max-width:340px;border-radius:12px">
+<p style="color:#334155;font-size:14px;line-height:1.6">Scan pakai e-wallet atau m-banking apa pun, bayar <b>Rp49.000</b>, lalu konfirmasi:</p>
+<a id=confirmbtn class=bigbtn href=# target=_blank rel=noopener>Sudah Bayar, Konfirmasi</a></div>
+<p style="color:#64748b;font-size:13px;margin:16px 0 0">QRIS semua e-wallet & m-banking. Konfirmasi setelah bayar, aktivasi < 1 jam kerja.</p>
 </div>
 </main>
 <footer>LeadFinder UMKM · Hackmas 2026 · Powered by Context.dev</footer>
@@ -116,4 +119,9 @@ if(!d.token){msg.textContent=d.error||'Pembayaran belum aktif.';return}
 let sc=document.createElement('script');sc.src=d.production?'https://app.midtrans.com/snap/snap.js':'https://app.sandbox.midtrans.com/snap/snap.js';sc.dataset.clientKey=d.client_key;
 sc.onload=()=>window.snap.pay(d.token,{onSuccess:()=>msg.textContent='Pembayaran berhasil! Akun kamu aktif.',onPending:()=>msg.textContent='Menunggu pembayaran…',onError:()=>msg.textContent='Pembayaran gagal, coba lagi.'});
 document.head.appendChild(sc)}catch(err){msg.textContent='Gagal, coba lagi.'}}
+function showQris(e){e.preventDefault();const em=document.getElementById('payemail').value.trim(),msg=document.getElementById('paymsg');
+if(!em.includes('@')){msg.textContent='Isi email dulu ya.';return}
+document.getElementById('qrisbox').style.display='block';
+document.getElementById('confirmbtn').href='mailto:opetdev06@gmail.com?subject='+encodeURIComponent('Konfirmasi Bayar LeadFinder')+'&body='+encodeURIComponent('Halo, saya sudah bayar QRIS Rp49.000 untuk LeadFinder UMKM. Email aktivasi: '+em);
+document.getElementById('qrisbox').scrollIntoView({behavior:'smooth',block:'center'})}
 </script>

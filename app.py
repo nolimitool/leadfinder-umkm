@@ -59,6 +59,8 @@ class H(BaseHTTPRequestHandler):
                 return self.send(200,json.dumps(rows),"application/json")
             s=io.StringIO(); w=csv.DictWriter(s,fieldnames=["nama","website","email","whatsapp","deskripsi"]); w.writeheader(); w.writerows(rows)
             return self.send(200,s.getvalue(),"text/csv")
+        if u.path=="/qris.jpg":
+            return self.send(200,open(os.path.join(os.path.dirname(__file__),"qris.jpg"),"rb").read(),"image/jpeg")
         self.send(200,PAGE,"text/html")
     def do_POST(self):
         u=urlparse(self.path); n=int(self.headers.get("Content-Length","0")); raw=self.rfile.read(n) if n else b"{}"
