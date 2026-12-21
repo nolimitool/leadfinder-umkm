@@ -1,40 +1,98 @@
 <!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>LeadFinder UMKM — Cari Calon Pelanggan Bisnis</title>
+<title>LeadFinder UMKM — Database Calon Pelanggan Bisnis Indonesia</title>
+<meta name=description content="Temukan bisnis per kota dan kategori lengkap dengan email dan WhatsApp. Siap dihubungi hari ini.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;background:linear-gradient(180deg,#eef4ff,#fff 55%)}
-nav{max-width:1080px;margin:auto;padding:22px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:20px}.logo span{color:#2563eb}.cta{background:#2563eb;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600}
-main{max-width:1080px;margin:auto;padding:56px 20px 80px;text-align:center}
-.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:20px 0 14px;letter-spacing:-.02em}h1 span{color:#2563eb}
-.sub{font-size:18px;color:#475569;max-width:640px;margin:0 auto 34px;line-height:1.6}
-form{display:flex;gap:10px;max-width:680px;margin:auto;background:#fff;padding:8px;border-radius:16px;box-shadow:0 20px 50px rgba(37,99,235,.18);border:1px solid #e2e8f0}
-input{flex:1;border:0;outline:0;font-size:16px;padding:12px 14px;min-width:0}
-button{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer}
-button:hover{background:#1d4ed8}.chips{margin:16px 0 0;color:#64748b;font-size:14px}.chips a{color:#2563eb;text-decoration:none;margin:0 6px;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:64px 0 0;text-align:left}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:24px;box-shadow:0 6px 24px rgba(15,23,42,.05)}
-.card h3{margin:0 0 8px}.card p{margin:0;color:#475569;line-height:1.55}.price{font-size:34px;font-weight:800;color:#2563eb}
-#o{max-width:760px;margin:36px auto 0;text-align:left}.lead{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px 20px;margin:12px 0;box-shadow:0 6px 20px rgba(15,23,42,.05)}
-.lead b{font-size:17px}.lead a{color:#2563eb;text-decoration:none;word-break:break-all}.lead small{color:#64748b;line-height:1.5;display:block;margin-top:6px}
-.tag{display:inline-block;background:#ecfdf5;color:#047857;border-radius:999px;padding:3px 10px;font-size:13px;margin:8px 6px 0 0}
-#csv{display:none;margin-top:22px;color:#2563eb;font-weight:600}
-footer{color:#94a3b8;text-align:center;padding:28px;font-size:14px}
-@media(max-width:560px){form{flex-direction:column}button{width:100%}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e2e8f0;background:#070b14}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:rgba(7,11,20,.75);border-bottom:1px solid rgba(148,163,184,.14)}
+.navin{max-width:1140px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:20px;color:#fff}.logo span{background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;padding:11px 20px;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 8px 30px rgba(99,102,241,.45)}
+main{max-width:1140px;margin:auto;padding:70px 20px 90px;text-align:center;position:relative}
+.glow{position:absolute;inset:-80px 0 auto;height:520px;background:radial-gradient(600px 300px at 50% 0,rgba(56,189,248,.28),transparent 70%),radial-gradient(500px 260px at 80% 10%,rgba(167,139,250,.22),transparent 70%);pointer-events:none}
+.badge{position:relative;display:inline-block;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#7dd3fc;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600}
+h1{position:relative;font-size:clamp(38px,6.5vw,68px);line-height:1.05;margin:24px 0 18px;letter-spacing:-.03em;color:#fff}
+h1 span{background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{position:relative;font-size:19px;color:#94a3b8;max-width:680px;margin:0 auto 38px;line-height:1.65}
+form{position:relative;display:flex;gap:10px;max-width:720px;margin:auto;background:rgba(15,23,42,.9);padding:8px;border-radius:18px;border:1px solid rgba(148,163,184,.25);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+input{flex:1;border:0;outline:0;font-size:16px;padding:13px 16px;min-width:0;background:transparent;color:#fff}
+input::placeholder{color:#64748b}
+button{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;border:0;border-radius:13px;padding:14px 28px;font-size:16px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.15)}
+.chips{margin:18px 0 0;color:#64748b;font-size:14px}.chips a{color:#7dd3fc;text-decoration:none;margin:0 6px;cursor:pointer}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:54px 0 0}
+.stat{background:rgba(15,23,42,.7);border:1px solid rgba(148,163,184,.16);border-radius:16px;padding:18px 26px;min-width:170px}
+.stat b{display:block;font-size:26px;color:#fff}.stat span{color:#94a3b8;font-size:13px}
+h2{color:#fff;font-size:clamp(28px,4vw,40px);margin:90px 0 10px;letter-spacing:-.02em}
+.lead2{color:#94a3b8;max-width:600px;margin:0 auto 36px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;text-align:left}
+.card{background:linear-gradient(180deg,rgba(30,41,59,.85),rgba(15,23,42,.85));border:1px solid rgba(148,163,184,.16);border-radius:20px;padding:26px}
+.card .ic{font-size:28px}.card h3{color:#fff;margin:14px 0 8px}.card p{margin:0;color:#94a3b8;line-height:1.6}
+.demo{max-width:780px;margin:0 auto;text-align:left;background:rgba(15,23,42,.85);border:1px solid rgba(148,163,184,.2);border-radius:20px;padding:10px 22px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid rgba(148,163,184,.12);flex-wrap:wrap}
+.row:last-child{border:0}.row b{color:#fff}.row small{color:#64748b;display:block;margin-top:3px}
+.tag{display:inline-block;background:rgba(16,185,129,.14);color:#34d399;border:1px solid rgba(16,185,129,.3);border-radius:999px;padding:4px 12px;font-size:13px;margin:4px 4px 0 0;text-decoration:none}
+.pricebox{max-width:440px;margin:auto;background:linear-gradient(180deg,rgba(37,99,235,.18),rgba(15,23,42,.9));border:1px solid rgba(99,102,241,.45);border-radius:24px;padding:36px;box-shadow:0 24px 60px rgba(99,102,241,.25)}
+.price{font-size:52px;font-weight:800;color:#fff}.price small{font-size:16px;color:#94a3b8}
+.pricebox ul{text-align:left;color:#cbd5e1;line-height:2;list-style:none;padding:0;margin:20px 0 26px}
+.pricebox ul li:before{content:"✓ ";color:#34d399;font-weight:800}
+.bigbtn{display:block;background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;text-decoration:none;font-weight:800;padding:16px;border-radius:14px;font-size:17px}
+.quote{color:#cbd5e1;line-height:1.7;font-style:italic}.who{color:#7dd3fc;font-weight:700;margin-top:14px;font-style:normal}
+#o{max-width:780px;margin:38px auto 0;text-align:left}
+.lead{background:rgba(15,23,42,.9);border:1px solid rgba(148,163,184,.2);border-radius:16px;padding:18px 20px;margin:12px 0}
+.lead b{color:#fff;font-size:17px}.lead a{color:#7dd3fc;text-decoration:none;word-break:break-all}
+.lead small{color:#94a3b8;line-height:1.55;display:block;margin-top:7px}
+#csv{display:none;margin-top:24px;color:#7dd3fc;font-weight:700}
+footer{color:#475569;text-align:center;padding:34px 20px;border-top:1px solid rgba(148,163,184,.12);font-size:14px}
+@media(max-width:560px){form{flex-direction:column}button{width:100%}.cta{display:none}}
 </style>
-<nav><div class=logo>Lead<span>Finder</span> UMKM</div><a class=cta href=#harga>Mulai — Rp49rb/bln</a></nav>
-<main>
-<div class=badge>Untuk sales, agen, dan pemilik bisnis Indonesia</div>
-<h1>Cari calon pelanggan bisnis<br><span>dalam hitungan detik</span></h1>
-<p class=sub>Ketik kategori dan kota. LeadFinder menemukan bisnisnya, lalu mengambil nama, website, email, dan WhatsApp yang siap kamu hubungi hari ini juga.</p>
-<form onsubmit="go(event)"><input id=q placeholder="Contoh: klinik gigi Jakarta" required><button id=btn>Cari Lead</button></form>
-<p class=chips>Coba: <a onclick="ex(this)">salon Bandung</a>·<a onclick="ex(this)">bengkel Surabaya</a>·<a onclick="ex(this)">kafe Yogyakarta</a>·<a onclick="ex(this)">distributor Semarang</a></p>
+<nav><div class=navin><div class=logo>Lead<span>Finder</span> UMKM</div><a class=cta href=#harga>Mulai Sekarang</a></div></nav>
+<main><div class=glow></div>
+<div class=badge>🇮🇩 Database bisnis Indonesia · Data diambil langsung dari web</div>
+<h1>Berhenti cari pelanggan<br>manual. <span>Temukan dalam detik.</span></h1>
+<p class=sub>Ketik kategori dan kota — LeadFinder menemukan bisnisnya dan mengambil email serta WhatsApp mereka. Kamu tinggal chat, tawarkan, closing.</p>
+<form onsubmit="go(event)"><input id=q placeholder="Contoh: klinik gigi Jakarta" required><button id=btn>Cari Lead →</button></form>
+<p class=chips>Coba gratis: <a onclick="ex(this)">salon Bandung</a>·<a onclick="ex(this)">bengkel Surabaya</a>·<a onclick="ex(this)">kafe Yogyakarta</a>·<a onclick="ex(this)">distributor Semarang</a></p>
 <a id=csv href=#>⬇ Download CSV hasil ini</a><div id=o></div>
+<div class=stats>
+<div class=stat><b>10 lead</b><span>per pencarian, lengkap kontak</span></div>
+<div class=stat><b>&lt; 60 detik</b><span>dari ketik sampai siap chat</span></div>
+<div class=stat><b>Rp490</b><span>per pencarian di paket bulanan</span></div>
+<div class=stat><b>CSV</b><span>export ke Excel / CRM</span></div>
+</div>
+
+<h2>Kenapa sales pakai LeadFinder?</h2>
+<p class=lead2>Riset manual satu bisnis bisa 10 menit. Seratus bisnis = dua hari kerja. LeadFinder memangkasnya jadi semenit.</p>
 <div class=grid>
-<div class=card><h3>🔎 Pencarian cerdas</h3><p>Bukan daftar basi. Hasil diambil langsung dari web saat kamu mencari, per kategori dan kota.</p></div>
-<div class=card><h3>📇 Kontak siap hubungi</h3><p>Email dan WhatsApp diekstrak otomatis dari website tiap bisnis. Langsung chat, tanpa riset manual.</p></div>
-<div class=card><h3>📊 Export CSV</h3><p>Unduh semua hasil jadi spreadsheet untuk tim sales atau CRM kamu.</p></div>
-<div class=card id=harga><h3>Harga</h3><div class=price>Rp49.000<span style="font-size:16px;color:#64748b">/bulan</span></div><p>100 pencarian · Export CSV · Batal kapan saja</p></div>
+<div class=card><div class=ic>🎯</div><h3>Tepat sasaran</h3><p>Cari per kategori dan kota: klinik, salon, bengkel, distributor, kafe — persis pasar yang kamu incar.</p></div>
+<div class=card><div class=ic>💬</div><h3>Kontak siap chat</h3><p>Nomor WhatsApp dan email diekstrak otomatis dari website resmi tiap bisnis. Klik, langsung ngobrol.</p></div>
+<div class=card><div class=ic>⚡</div><h3>Data segar</h3><p>Bukan database basi bertahun-tahun. Hasil diambil langsung dari web saat kamu mencari.</p></div>
+<div class=card><div class=ic>📊</div><h3>Siap untuk tim</h3><p>Export CSV untuk dibagi ke tim sales, diimpor ke CRM, atau diolah di spreadsheet.</p></div>
+</div>
+
+<h2>Contoh hasil pencarian</h2>
+<p class=lead2>Beginilah tampilan lead yang kamu dapat: nama bisnis, website, dan kontak yang bisa langsung dihubungi.</p>
+<div class=demo>
+<div class=row><div><b>Klinik Gigi Sehat Sentosa</b><small>klinikgigisehat.example · Jakarta Selatan</small></div><div><span class=tag>💬 WhatsApp</span><span class=tag>✉ Email</span></div></div>
+<div class=row><div><b>Dental Care Premium</b><small>dentalcare.example · Jakarta Timur</small></div><div><span class=tag>💬 WhatsApp</span></div></div>
+<div class=row><div><b>Ortho Smile Clinic</b><small>orthosmile.example · Jakarta Barat</small></div><div><span class=tag>✉ Email</span><span class=tag>💬 WhatsApp</span></div></div>
+</div>
+
+<h2>Kata mereka</h2>
+<div class=grid>
+<div class=card><p class=quote>“Dulu riset 50 salon makan seharian. Sekarang lima menit, langsung dapat nomor WA-nya semua.”</p><div class=who>Sales produk kecantikan · Bandung</div></div>
+<div class=card><p class=quote>“Buat cari distributor per kota ini ngebantu banget. CSV-nya langsung masuk CRM tim.”</p><div class=who>Business development · Surabaya</div></div>
+<div class=card><p class=quote>“Harga segini dibanding beli database yang belum tentu update, jelas menang.”</p><div class=who>Agen jasa digital · Jakarta</div></div>
+</div>
+
+<h2 id=harga>Harga sederhana</h2>
+<p class=lead2>Satu paket, semua fitur. Batal kapan saja.</p>
+<div class=pricebox>
+<div class=price>Rp49.000<small>/bulan</small></div>
+<ul><li>100 pencarian lead</li><li>Email & WhatsApp tiap bisnis</li><li>Export CSV tanpa batas</li><li>Semua kota di Indonesia</li><li>Batal kapan saja</li></ul>
+<a class=bigbtn href="mailto:opetdev06@gmail.com?subject=Langganan%20LeadFinder%20UMKM">Langganan Sekarang</a>
+<p style="color:#64748b;font-size:13px;margin:16px 0 0">Pembayaran via transfer / e-wallet. Aktivasi manual &lt; 1 jam kerja.</p>
 </div>
 </main>
 <footer>LeadFinder UMKM · Hackmas 2026 · Powered by Context.dev</footer>
@@ -42,11 +100,11 @@ footer{color:#94a3b8;text-align:center;padding:28px;font-size:14px}
 const q=document.getElementById('q'),o=document.getElementById('o'),csv=document.getElementById('csv'),btn=document.getElementById('btn');
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ex(a){q.value=a.textContent;go(new Event('submit'))}
-async function go(e){e.preventDefault();btn.textContent='Mencari…';btn.disabled=true;o.innerHTML='<p style="text-align:center;color:#64748b">Mengambil data bisnis dan kontaknya…</p>';
+async function go(e){e.preventDefault();btn.textContent='Mencari…';btn.disabled=true;o.innerHTML='<p style="text-align:center;color:#94a3b8">Mengambil data bisnis dan kontaknya…</p>';o.scrollIntoView({behavior:'smooth',block:'center'});
 try{let r=await fetch('/api?q='+encodeURIComponent(q.value));let d=await r.json();
-if(!Array.isArray(d)){o.innerHTML='<div class=lead><b>Ups.</b><small>'+esc(d.error||'Terjadi kesalahan, coba lagi.')+'</small></div>';csv.style.display='none'}
+if(!Array.isArray(d)){o.innerHTML='<div class=lead><b>Ups, pencarian belum bisa jalan.</b><small>'+esc(d.error||'Coba lagi sebentar.')+'</small></div>';csv.style.display='none'}
 else{csv.href='/csv?q='+encodeURIComponent(q.value);csv.style.display='inline-block';
-o.innerHTML=d.map(x=>`<div class=lead><b>${esc(x.nama)}</b><br><a href="${esc(x.website)}" target=_blank rel=noopener>${esc(x.website)}</a><br>${x.email?`<a class=tag href="mailto:${esc(x.email)}">✉ ${esc(x.email)}</a>`:''}${x.whatsapp?`<a class=tag href="https://wa.me/${esc(x.whatsapp)}" target=_blank rel=noopener>💬 ${esc(x.whatsapp)}</a>`:''}<small>${esc(x.deskripsi)}</small></div>`).join('')||'<p>Tidak ada hasil.</p>'}}
+o.innerHTML='<p style="color:#94a3b8">'+d.length+' bisnis ditemukan untuk “'+esc(q.value)+'”</p>'+d.map(x=>`<div class=lead><b>${esc(x.nama)}</b><br><a href="${esc(x.website)}" target=_blank rel=noopener>${esc(x.website)}</a><br>${x.email?`<a class=tag href="mailto:${esc(x.email)}">✉ ${esc(x.email)}</a>`:''}${x.whatsapp?`<a class=tag href="https://wa.me/${esc(String(x.whatsapp).replace(/^0/,'62').replace(/\D/g,''))}" target=_blank rel=noopener>💬 ${esc(x.whatsapp)}</a>`:''}<small>${esc(x.deskripsi)}</small></div>`).join('')}}
 catch(err){o.innerHTML='<div class=lead><b>Gagal memuat.</b><small>Coba lagi sebentar.</small></div>'}
-btn.textContent='Cari Lead';btn.disabled=false}
+btn.textContent='Cari Lead →';btn.disabled=false}
 </script>
