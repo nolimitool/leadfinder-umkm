@@ -149,6 +149,9 @@ class H(BaseHTTPRequestHandler):
                 return self.send(200,json.dumps(rows),"application/json")
             s=io.StringIO(); w=csv.DictWriter(s,fieldnames=["nama","website","email","whatsapp","deskripsi"]); w.writeheader(); w.writerows(rows)
             return self.send(200,s.getvalue(),"text/csv")
+        if u.path in ("/","/home","/search","/pricing","/login","/register","/setting"):
+            html=open(os.path.join(os.path.dirname(__file__),"index.html"),encoding="utf-8").read()
+            return self.send(200,html,"text/html")
         if u.path=="/admin":
             return self.send(200,ADMIN_PAGE,"text/html")
         if u.path=="/admin/orders":
