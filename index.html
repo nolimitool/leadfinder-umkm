@@ -78,6 +78,8 @@ footer{color:#94a3b8;text-align:center;padding:28px;font-size:14px}
 <script>
 const q=document.getElementById('q'),o=document.getElementById('o'),btn=document.getElementById('btn'),csv=document.getElementById('csv');
 const mememail=document.getElementById('mememail'),memcode=document.getElementById('memcode');
+const _p=new URLSearchParams(location.search);
+if(_p.get('email')&&_p.get('code')){localStorage.setItem('lf_email',_p.get('email'));localStorage.setItem('lf_code',_p.get('code'));history.replaceState({},'',location.pathname)}
 mememail.value=localStorage.getItem('lf_email')||'';memcode.value=localStorage.getItem('lf_code')||'';
 function memberUI(){let on=mememail.value.includes('@')&&memcode.value.trim().length>=6;let st=document.getElementById('memberstatus');
 st.style.display=on?'block':'none';st.innerHTML=on?('✓ Member aktif: '+esc(mememail.value)+' — tinggal cari, tidak perlu input lagi. <a href=# onclick="logoutMember(event)" style="color:#166534">Ganti akun</a>'):'';

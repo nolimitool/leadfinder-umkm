@@ -27,14 +27,14 @@ SMTP_USER=os.environ.get("SMTP_USER",""); SMTP_PASS=os.environ.get("SMTP_APP_PAS
 def send_code_email(email,code):
     if BREVO_KEY:
         try:
-            payload={"sender":{"name":"LeadFinder UMKM","email":SMTP_USER or "opetdev06@gmail.com"},"to":[{"email":email}],"subject":"Kode Akses LeadFinder UMKM Kamu","textContent":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 1.000 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik."}
+            payload={"sender":{"name":"LeadFinder UMKM","email":SMTP_USER or "opetdev06@gmail.com"},"to":[{"email":email}],"subject":"Kode Akses LeadFinder UMKM Kamu","textContent":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 1.000 pencarian.\n\nEmail: "+email+"\nKlik link ini untuk langsung aktif, tanpa input apa pun:\nhttps://leadfinder-umkm-production.up.railway.app/?email="+email+"&code="+code+"\n\nKode akses kamu: "+code+"\n\nSimpan email ini baik-baik."}
             req=urllib.request.Request("https://api.brevo.com/v3/smtp/email",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","api-key":BREVO_KEY})
             urllib.request.urlopen(req,timeout=20).read(); return True
         except Exception as e:
             globals()['LAST_EMAIL_ERROR']=type(e).__name__+': '+str(e)[:150]+' '+(e.read().decode(errors='ignore')[:250] if hasattr(e,'read') else ''); return False
     if RESEND_KEY:
         try:
-            payload={"from":FROM_EMAIL,"to":[email],"subject":"Kode Akses LeadFinder UMKM Kamu","text":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 1.000 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik."}
+            payload={"from":FROM_EMAIL,"to":[email],"subject":"Kode Akses LeadFinder UMKM Kamu","text":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 1.000 pencarian.\n\nEmail: "+email+"\nKlik link ini untuk langsung aktif, tanpa input apa pun:\nhttps://leadfinder-umkm-production.up.railway.app/?email="+email+"&code="+code+"\n\nKode akses kamu: "+code+"\n\nSimpan email ini baik-baik."}
             req=urllib.request.Request("https://api.resend.com/emails",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+RESEND_KEY})
             urllib.request.urlopen(req,timeout=20).read(); return True
         except Exception as e:
