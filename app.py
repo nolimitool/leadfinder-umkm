@@ -60,7 +60,7 @@ ADMIN_PAGE="""<!doctype html><meta charset=utf-8><meta name=viewport content="wi
 <script>
 async function load(){let r=await fetch('/admin/orders',{headers:{'X-Admin-Key':k.value}});let d=await r.json();
 if(d.error){o.textContent='Key salah.';return}
-let rows=Object.entries(d.orders).map(([code,x])=>`<div style="background:#1e293b;border-radius:14px;padding:16px;margin:10px 0"><b>${x.email||''}</b> · ${x.status} · ${code}<br><button onclick="act('${x.email}')" style="margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:#059669;color:#fff;font-weight:700">Aktivasi 30 hari / 100 pencarian</button></div>`).join('');
+let rows=Object.entries(d.orders).map(([code,x])=>`<div style="background:#1e293b;border-radius:14px;padding:16px;margin:10px 0"><b>${x.email||''}</b> · ${x.status} · ${code}<br>Nama pengirim: <b>${x.nama||'-'}</b> · ${new Date(x.ts*1000).toLocaleString('id-ID')}<br>${x.proof?`<img src="${x.proof}" style="max-width:280px;border-radius:10px;margin-top:10px">`:'<i>Tidak ada bukti upload</i>'}<br><button onclick="act('${x.email}')" style="margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:#059669;color:#fff;font-weight:700">Aktivasi 30 hari / 100 pencarian</button></div>`).join('');
 let mem=Object.entries(d.members).map(([e,m])=>`<div style="background:#14532d;border-radius:14px;padding:16px;margin:10px 0"><b>${e}</b><br>Kode akses: <b>${m.code}</b> · sisa kuota ${m.quota}</div>`).join('');
 o.innerHTML='<h2>Konfirmasi masuk</h2>'+(rows||'<p>Belum ada.</p>')+'<h2>Member aktif</h2>'+(mem||'<p>Belum ada.</p>')}
 async function act(email){let r=await fetch('/admin/activate',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':k.value},body:JSON.stringify({email})});let d=await r.json();
@@ -118,11 +118,13 @@ class H(BaseHTTPRequestHandler):
                 if o.get("email","").lower()==email: o["status"]="paid"
             return self.send(200,json.dumps({"ok":True,"email":email,"code":code,"quota":100}),"application/json")
         if u.path=="/confirm":
-            email=str(body.get("email","")).strip()
+            email=str(body.get("email","")).strip(); nama=str(body.get("nama","")).strip()[:80]
+            proof=str(body.get("proof",""))[:1500000]
             if "@" not in email: return self.send(400,json.dumps({"error":"Email tidak valid."}),"application/json")
+            if len(nama)<3: return self.send(400,json.dumps({"error":"Isi nama pengirim sesuai akun pembayaran."}),"application/json")
             code="LF-"+uuid.uuid4().hex[:8].upper()
-            ORDERS[code]={"email":email,"status":"awaiting_manual","ts":time.time()}
-            notify("💰 Konfirmasi bayar LeadFinder\nEmail: "+email+"\nKode: "+code+"\nNominal: Rp49.000\nCek mutasi DANA Bisnis, lalu aktivasi.")
+            ORDERS[code]={"email":email,"nama":nama,"proof":proof,"status":"awaiting_manual","ts":time.time()}
+            notify("💰 Konfirmasi bayar LeadFinder\nEmail: "+email+"\nNama pengirim: "+nama+"\nKode: "+code+"\nNominal: Rp49.000\nCocokkan nama+jam di mutasi DANA, cek bukti di panel admin, lalu aktivasi.")
             return self.send(200,json.dumps({"ok":True,"code":code}),"application/json")
         if u.path=="/midtrans/callback":
             oid=str(body.get("order_id","")); status=str(body.get("transaction_status",""))
