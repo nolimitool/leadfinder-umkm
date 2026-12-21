@@ -58,7 +58,7 @@ footer{color:#94a3b8;text-align:center;padding:30px;font-size:14px}
 <a href=/setting style="background:none;color:#334155;box-shadow:none;padding:8px 4px">Setting</a>
 <a href=/login style="background:#fff;color:#4f46e5;box-shadow:none;border:1px solid #e0e7ff">Login</a>
 <a href=/register>Register</a></nav></div></header>
-<section class=hero><div class=inner><div class=badge>🇮🇩 Database bisnis Indonesia · data langsung dari web</div>
+<section class=hero data-page="home search"><div class=inner><div class=badge>🇮🇩 Database bisnis Indonesia · data langsung dari web</div>
 <h1>Cari pelanggan bisnis,<br><span>langsung dapat kontaknya.</span></h1>
 <p class=sub>Ketik kategori dan kota. LeadFinder menemukan bisnisnya, lalu mengambil email dan WhatsApp mereka. Kamu tinggal chat dan tawarkan.</p>
 <form class=search onsubmit="go(event)"><input id=q placeholder="Contoh: klinik gigi Jakarta" required><button id=btn>Cari Lead</button></form>
@@ -77,7 +77,7 @@ footer{color:#94a3b8;text-align:center;padding:30px;font-size:14px}
 <main><div id=hist></div>
 <div class=tools id=tools><button onclick="filterRes('all')">Semua</button><button onclick="filterRes('wa')">Ada WhatsApp</button><button onclick="filterRes('email')">Ada Email</button><button onclick="copyWA()">Salin nomor WA</button><a id=csv href=#>Download CSV</a></div>
 <div id=o></div>
-<section style="margin:64px 0"><h2 style="font-size:30px;letter-spacing:-.02em;margin:0 0 20px">Cara pakainya</h2>
+<section data-page="home" style="margin:64px 0"><h2 style="font-size:30px;letter-spacing:-.02em;margin:0 0 20px">Cara pakainya</h2>
 <div class=features style="margin:0">
 <div class=feat><b>1</b><span><strong>Daftar gratis</strong><br>Email dan password, 10 detik.</span></div>
 <div class=feat><b>2</b><span><strong>Cari bisnis</strong><br>Ketik kategori dan kota, misalnya “klinik gigi Jakarta”.</span></div>
@@ -90,7 +90,7 @@ footer{color:#94a3b8;text-align:center;padding:30px;font-size:14px}
 <div class=feat><b>Gratis ulang</b><span>pencarian sama dalam 24 jam tidak potong kuota</span></div>
 <div class=feat><b>Semua kota</b><span>di seluruh Indonesia</span></div>
 </section>
-<section id=harga style="margin:0 0 64px"><h2 style="font-size:32px;letter-spacing:-.02em;margin:0 0 8px;text-align:center">Pilih plan kamu</h2>
+<section data-page="pricing" id=harga style="margin:0 0 64px"><h2 style="font-size:32px;letter-spacing:-.02em;margin:0 0 8px;text-align:center">Pilih plan kamu</h2>
 <p style="color:#64748b;text-align:center;margin:0 0 28px">Mulai gratis, naik plan kapan saja.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
 <div class="feat plancard" data-plan=free onclick="pickPlan('free')" style="cursor:pointer"><span style="font-weight:800;color:#64748b">Free</span><p style="color:#5f6368">Coba dulu, temukan bisnis di kotamu.</p><b style="color:#202124">Rp0</b><span style="color:#5f6368">/bulan</span><hr style="border:0;border-top:1px solid #e8eaed;margin:16px 0"><span>3 pencarian / hari<br>3 pratinjau bisnis<br>Tanpa kontak, tanpa CSV</span></div>
@@ -113,7 +113,7 @@ function choosePlan(p){document.getElementById('payplan').value=p;document.query
 pickPlan('plus');
 </script>
 </section>
-<section class=price>
+<section data-page="pricing" class=price>
 <div><h2>Berlangganan</h2><p style="color:#c7d2fe;line-height:1.7">Pilih plan kamu, bayar QRIS, konfirmasi, akunmu aktif setelah terverifikasi. Kode aktivasi juga dikirim ke email.</p></div>
 <div class=paybox>
 <input id=payemail type=email placeholder="Email kamu">
@@ -177,6 +177,11 @@ catch(e){m.textContent='Gagal, coba lagi.'}}
 const accemail=document.getElementById('accemail'),accpw=document.getElementById('accpw');
 function toggleLogin(e){e.preventDefault();let b=document.getElementById('memberbox');b.style.display=b.style.display==='none'?'block':'none';b.open=true;b.scrollIntoView({behavior:'smooth'})}
 renderHist();
+(function(){let p=location.pathname.replace('/','')||'home';
+document.querySelectorAll('[data-page]').forEach(el=>{el.style.display=el.dataset.page.split(' ').includes(p)?'':'none'});
+let mb=document.getElementById('memberbox');
+if(['login','register','setting'].includes(p)){mb.style.display='block';mb.open=true;document.querySelector('.hero').style.display='none'}
+})();
 (function(){let p=location.pathname;
 if(p==='/pricing')document.getElementById('harga').scrollIntoView();
 if(p==='/search')document.getElementById('q').focus();
