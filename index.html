@@ -40,12 +40,13 @@ footer{color:#94a3b8;text-align:center;padding:28px;font-size:14px}
 <footer>LeadFinder UMKM · Hackmas 2026 · Powered by Context.dev</footer>
 <script>
 const q=document.getElementById('q'),o=document.getElementById('o'),csv=document.getElementById('csv'),btn=document.getElementById('btn');
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ex(a){q.value=a.textContent;go(new Event('submit'))}
 async function go(e){e.preventDefault();btn.textContent='Mencari…';btn.disabled=true;o.innerHTML='<p style="text-align:center;color:#64748b">Mengambil data bisnis dan kontaknya…</p>';
 try{let r=await fetch('/api?q='+encodeURIComponent(q.value));let d=await r.json();
-if(!Array.isArray(d)){o.innerHTML='<div class=lead><b>Ups.</b><small>'+(d.error||'Terjadi kesalahan, coba lagi.')+'</small></div>';csv.style.display='none'}
+if(!Array.isArray(d)){o.innerHTML='<div class=lead><b>Ups.</b><small>'+esc(d.error||'Terjadi kesalahan, coba lagi.')+'</small></div>';csv.style.display='none'}
 else{csv.href='/csv?q='+encodeURIComponent(q.value);csv.style.display='inline-block';
-o.innerHTML=d.map(x=>`<div class=lead><b>${x.nama}</b><br><a href="${x.website}" target=_blank>${x.website}</a><br>${x.email?`<span class=tag>✉ ${x.email}</span>`:''}${x.whatsapp?`<span class=tag>💬 ${x.whatsapp}</span>`:''}<small>${x.deskripsi||''}</small></div>`).join('')||'<p>Tidak ada hasil.</p>'}}
+o.innerHTML=d.map(x=>`<div class=lead><b>${esc(x.nama)}</b><br><a href="${esc(x.website)}" target=_blank rel=noopener>${esc(x.website)}</a><br>${x.email?`<a class=tag href="mailto:${esc(x.email)}">✉ ${esc(x.email)}</a>`:''}${x.whatsapp?`<a class=tag href="https://wa.me/${esc(x.whatsapp)}" target=_blank rel=noopener>💬 ${esc(x.whatsapp)}</a>`:''}<small>${esc(x.deskripsi)}</small></div>`).join('')||'<p>Tidak ada hasil.</p>'}}
 catch(err){o.innerHTML='<div class=lead><b>Gagal memuat.</b><small>Coba lagi sebentar.</small></div>'}
 btn.textContent='Cari Lead';btn.disabled=false}
 </script>
