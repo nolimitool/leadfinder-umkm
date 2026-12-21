@@ -71,8 +71,11 @@ class H(BaseHTTPRequestHandler):
             try:
                 oid,token=midtrans_token(email)
                 return self.send(200,json.dumps({"order_id":oid,"token":token,"client_key":MID_CLIENT,"production":MID_PROD}),"application/json")
-            except Exception:
-                return self.send(502,json.dumps({"error":"Gagal membuat pembayaran, coba lagi."}),"application/json")
+            except urllib.error.HTTPError as e:
+                detail=e.read().decode(errors="ignore")[:300]
+                return self.send(502,json.dumps({"error":"Midtrans menolak: "+detail}),"application/json")
+            except Exception as e:
+                return self.send(502,json.dumps({"error":"Gagal membuat pembayaran: "+type(e).__name__}),"application/json")
         if u.path=="/midtrans/callback":
             oid=str(body.get("order_id","")); status=str(body.get("transaction_status",""))
             gross=str(body.get("gross_amount","")); sig=str(body.get("signature_key",""))
