@@ -11,14 +11,15 @@ ORDERS={}
 TG_TOKEN=os.environ.get("TELEGRAM_BOT_TOKEN","")
 TG_CHAT=os.environ.get("TELEGRAM_CHAT_ID","")
 ADMIN_KEY=os.environ.get("ADMIN_KEY","")
-SMTP_USER=os.environ.get("SMTP_USER",""); SMTP_PASS=os.environ.get("SMTP_APP_PASSWORD",""); RESEND_KEY=os.environ.get("RESEND_API_KEY","")
+SMTP_USER=os.environ.get("SMTP_USER",""); SMTP_PASS=os.environ.get("SMTP_APP_PASSWORD","").replace(" ","") or os.environ.get("SMTP_KEY","").replace(" ",""); RESEND_KEY=os.environ.get("RESEND_API_KEY","")
 def send_code_email(email,code):
     if RESEND_KEY:
         try:
             payload={"from":"LeadFinder UMKM <onboarding@resend.dev>","to":[email],"subject":"Kode Akses LeadFinder UMKM Kamu","text":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 100 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik."}
             req=urllib.request.Request("https://api.resend.com/emails",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+RESEND_KEY})
             urllib.request.urlopen(req,timeout=20).read(); return True
-        except Exception: return False
+        except Exception as e:
+            globals()['LAST_EMAIL_ERROR']=type(e).__name__+': '+str(e)[:200]; return False
     if not SMTP_USER or not SMTP_PASS: return False
     try:
         m=EmailMessage(); m["From"]=SMTP_USER; m["To"]=email; m["Subject"]="Kode Akses LeadFinder UMKM Kamu"
@@ -125,6 +126,10 @@ class H(BaseHTTPRequestHandler):
                 return self.send(502,json.dumps({"error":"Midtrans menolak: "+detail}),"application/json")
             except Exception as e:
                 return self.send(502,json.dumps({"error":"Gagal membuat pembayaran: "+type(e).__name__}),"application/json")
+        if u.path=="/admin/test-email":
+            if not ADMIN_KEY or self.headers.get("X-Admin-Key")!=ADMIN_KEY: return self.send(403,json.dumps({"error":"forbidden"}),"application/json")
+            ok=send_code_email(str(body.get("email","opetdev06@gmail.com")),"TEST123")
+            return self.send(200,json.dumps({"ok":ok,"smtp_user_set":bool(SMTP_USER),"smtp_pass_set":bool(SMTP_PASS),"resend_set":bool(RESEND_KEY),"error":globals().get("LAST_EMAIL_ERROR","")}),"application/json")
         if u.path=="/admin/activate":
             if not ADMIN_KEY or self.headers.get("X-Admin-Key")!=ADMIN_KEY: return self.send(403,json.dumps({"error":"forbidden"}),"application/json")
             email=str(body.get("email","")).strip().lower()
