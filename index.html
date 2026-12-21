@@ -85,11 +85,26 @@ footer{color:#94a3b8;text-align:center;padding:30px;font-size:14px}
 <section id=harga style="margin:0 0 64px"><h2 style="font-size:32px;letter-spacing:-.02em;margin:0 0 8px;text-align:center">Pilih plan kamu</h2>
 <p style="color:#64748b;text-align:center;margin:0 0 28px">Mulai gratis, naik plan kapan saja.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-<div class=feat><span style="font-weight:800;color:#64748b">FREE</span><b style="color:#0b1220">Rp0</b><span>3 pencarian / hari<br>3 pratinjau bisnis<br>Tanpa kontak, tanpa CSV</span></div>
-<div class=feat><span style="font-weight:800;color:#64748b">LITE</span><b>Rp7.000</b><span>100 pencarian / bulan<br>10 lead lengkap<br>Email &amp; WhatsApp<br>Tanpa export CSV</span></div>
-<div class=feat style="border:2px solid #4f46e5;position:relative"><span style="position:absolute;top:-12px;left:20px;background:#4f46e5;color:#fff;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px">POPULER</span><span style="font-weight:800;color:#4f46e5">PLUS</span><b>Rp14.000</b><span>300 pencarian / bulan<br>20 lead lengkap<br>Export CSV<br>Salin semua nomor WA</span></div>
-<div class=feat><span style="font-weight:800;color:#64748b">PRO</span><b>Rp20.000</b><span>1.000 pencarian / bulan<br>20 lead lengkap<br>Export CSV + salin WA<br>Pencarian ulang gratis 24 jam</span></div>
-</div></section>
+<div class="feat plancard" data-plan=free onclick="pickPlan('free')" style="cursor:pointer"><span style="font-weight:800;color:#64748b">FREE</span><b style="color:#0b1220">Rp0</b><span>3 pencarian / hari<br>3 pratinjau bisnis<br>Tanpa kontak, tanpa CSV</span></div>
+<div class="feat plancard" data-plan=lite onclick="pickPlan('lite')" style="cursor:pointer"><span style="font-weight:800;color:#64748b">LITE</span><b>Rp7.000</b><span>100 pencarian / bulan<br>10 lead lengkap<br>Email &amp; WhatsApp<br>Tanpa export CSV</span></div>
+<div class="feat plancard" data-plan=plus onclick="pickPlan('plus')" style="cursor:pointer;border:2px solid #4f46e5;position:relative"><span style="position:absolute;top:-12px;left:20px;background:#4f46e5;color:#fff;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px">POPULER</span><span style="font-weight:800;color:#4f46e5">PLUS</span><b>Rp14.000</b><span>300 pencarian / bulan<br>20 lead lengkap<br>Export CSV<br>Salin semua nomor WA</span></div>
+<div class="feat plancard" data-plan=pro onclick="pickPlan('pro')" style="cursor:pointer"><span style="font-weight:800;color:#64748b">PRO</span><b>Rp20.000</b><span>1.000 pencarian / bulan<br>20 lead lengkap<br>Export CSV + salin WA<br>Pencarian ulang gratis 24 jam</span></div>
+</div><div id=plandetail style="background:#fff;border:1px solid #e8eaf2;border-radius:18px;padding:26px;margin-top:16px"></div>
+<script>
+const PLANS={
+free:{name:'Free — Rp0',feats:['3 pencarian per hari','3 pratinjau bisnis per pencarian','Nama bisnis dan website saja','Kontak email & WhatsApp disembunyikan','Tanpa export CSV','Cocok buat coba-coba']},
+lite:{name:'Lite — Rp7.000/bulan',feats:['100 pencarian per bulan','10 lead lengkap per pencarian','Email & WhatsApp terbuka','Tombol Chat WhatsApp siap pakai','Filter Ada WhatsApp / Ada Email','Tanpa export CSV']},
+plus:{name:'Plus — Rp14.000/bulan',feats:['300 pencarian per bulan','20 lead lengkap per pencarian','Email & WhatsApp terbuka','Export CSV','Salin semua nomor WhatsApp sekaligus','Filter dan riwayat pencarian']},
+pro:{name:'Pro — Rp20.000/bulan',feats:['1.000 pencarian per bulan','20 lead lengkap per pencarian','Semua fitur Plus','Export CSV + salin semua nomor WA','Pencarian ulang gratis dalam 24 jam','Kuota paling besar, harga per pencarian termurah']}};
+function pickPlan(p){
+ document.querySelectorAll('.plancard').forEach(c=>c.style.outline=c.dataset.plan===p?'3px solid #4f46e5':'none');
+ const d=PLANS[p];
+ document.getElementById('plandetail').innerHTML='<h3 style="margin:0 0 14px;font-size:22px">'+d.name+'</h3><ul style="margin:0;padding-left:20px;line-height:2;color:#334155">'+d.feats.map(f=>'<li>'+f+'</li>').join('')+'</ul>'+(p==='free'?'<p style="color:#64748b;margin:16px 0 0">Langsung pakai, tidak perlu bayar.</p>':'<button onclick="choosePlan(\''+p+'\')" style="margin-top:18px;background:#16a34a;color:#fff;border:0;border-radius:12px;padding:14px 26px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit">Pilih plan ini</button>');
+}
+function choosePlan(p){document.getElementById('payplan').value=p;document.querySelector('.price').scrollIntoView({behavior:'smooth'})}
+pickPlan('plus');
+</script>
+</section>
 <section class=price>
 <div><h2>Berlangganan</h2><p style="color:#c7d2fe;line-height:1.7">Pilih plan di samping, bayar QRIS, konfirmasi, akunmu aktif setelah terverifikasi. Kode aktivasi juga dikirim ke email.</p></div>
 <div class=paybox>
