@@ -27,14 +27,14 @@ SMTP_USER=os.environ.get("SMTP_USER",""); SMTP_PASS=os.environ.get("SMTP_APP_PAS
 def send_code_email(email,code):
     if BREVO_KEY:
         try:
-            payload={"sender":{"name":"LeadFinder UMKM","email":SMTP_USER or "opetdev06@gmail.com"},"to":[{"email":email}],"subject":"Kode Akses LeadFinder UMKM Kamu","textContent":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 100 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik."}
+            payload={"sender":{"name":"LeadFinder UMKM","email":SMTP_USER or "opetdev06@gmail.com"},"to":[{"email":email}],"subject":"Kode Akses LeadFinder UMKM Kamu","textContent":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 1.000 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik."}
             req=urllib.request.Request("https://api.brevo.com/v3/smtp/email",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","api-key":BREVO_KEY})
             urllib.request.urlopen(req,timeout=20).read(); return True
         except Exception as e:
             globals()['LAST_EMAIL_ERROR']=type(e).__name__+': '+str(e)[:150]+' '+(e.read().decode(errors='ignore')[:250] if hasattr(e,'read') else ''); return False
     if RESEND_KEY:
         try:
-            payload={"from":FROM_EMAIL,"to":[email],"subject":"Kode Akses LeadFinder UMKM Kamu","text":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 100 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik."}
+            payload={"from":FROM_EMAIL,"to":[email],"subject":"Kode Akses LeadFinder UMKM Kamu","text":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 1.000 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik."}
             req=urllib.request.Request("https://api.resend.com/emails",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+RESEND_KEY})
             urllib.request.urlopen(req,timeout=20).read(); return True
         except Exception as e:
@@ -42,7 +42,7 @@ def send_code_email(email,code):
     if not SMTP_USER or not SMTP_PASS: return False
     try:
         m=EmailMessage(); m["From"]=SMTP_USER; m["To"]=email; m["Subject"]="Kode Akses LeadFinder UMKM Kamu"
-        m.set_content("Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 100 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik.\n\nLeadFinder UMKM")
+        m.set_content("Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 1.000 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik.\n\nLeadFinder UMKM")
         try:
             with smtplib.SMTP_SSL("smtp.gmail.com",465,timeout=20) as s:
                 s.login(SMTP_USER,SMTP_PASS); s.send_message(m)
@@ -68,7 +68,7 @@ def midtrans_token(email):
     ORDERS[oid]={"email":email,"status":"pending","ts":time.time()}
     return oid,d["token"]
 CACHE={}  # query -> (timestamp, rows); CSV reuses search result, no double credit spend
-CACHE_TTL=900
+CACHE_TTL=86400
 def ctx(path,payload):
     req=urllib.request.Request("https://api.context.dev/v1"+path,data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+KEY})
     with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
@@ -78,7 +78,7 @@ def leads(q):
     if hit and time.time()-hit[0]<CACHE_TTL: return hit[1]
     res=ctx("/search",{"query":q+" kontak email whatsapp"})["results"]
     out=[]
-    for r in res[:10]:
+    for r in res[:20]:
         item={"nama":r.get("title",""),"website":r.get("url",""),"deskripsi":r.get("description",""),"email":"","whatsapp":""}
         try:
             md=ctx("/web/scrape",{"url":r["url"],"formats":{"markdown":True}})
@@ -103,7 +103,7 @@ ADMIN_PAGE="""<!doctype html><meta charset=utf-8><meta name=viewport content="wi
 async function testmail(){let r=await fetch('/admin/test-email',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':k.value},body:JSON.stringify({email:'opetdev06@gmail.com'})});let d=await r.json();alert(JSON.stringify(d))}
 async function load(){let r=await fetch('/admin/orders',{headers:{'X-Admin-Key':k.value}});let d=await r.json();
 if(d.error){o.textContent='Key salah.';return}
-let rows=Object.entries(d.orders).map(([code,x])=>`<div style="background:#1e293b;border-radius:14px;padding:16px;margin:10px 0"><b>${x.email||''}</b> · ${x.status} · ${code}<br>Nama pengirim: <b>${x.nama||'-'}</b> · ${new Date(x.ts*1000).toLocaleString('id-ID')}<br>${x.proof?`<img src="${x.proof}" style="max-width:280px;border-radius:10px;margin-top:10px">`:'<i>Tidak ada bukti upload</i>'}<br><button onclick="act('${x.email}')" style="margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:#059669;color:#fff;font-weight:700">Aktivasi 30 hari / 100 pencarian</button></div>`).join('');
+let rows=Object.entries(d.orders).map(([code,x])=>`<div style="background:#1e293b;border-radius:14px;padding:16px;margin:10px 0"><b>${x.email||''}</b> · ${x.status} · ${code}<br>Nama pengirim: <b>${x.nama||'-'}</b> · ${new Date(x.ts*1000).toLocaleString('id-ID')}<br>${x.proof?`<img src="${x.proof}" style="max-width:280px;border-radius:10px;margin-top:10px">`:'<i>Tidak ada bukti upload</i>'}<br><button onclick="act('${x.email}')" style="margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:#059669;color:#fff;font-weight:700">Aktivasi 30 hari / 1.000 pencarian</button></div>`).join('');
 let mem=Object.entries(d.members).map(([e,m])=>`<div style="background:#14532d;border-radius:14px;padding:16px;margin:10px 0"><b>${e}</b><br>Kode akses: <b>${m.code}</b> · sisa kuota ${m.quota}</div>`).join('');
 o.innerHTML='<h2>Konfirmasi masuk</h2>'+(rows||'<p>Belum ada.</p>')+'<h2>Member aktif</h2>'+(mem||'<p>Belum ada.</p>')}
 async function act(email){let r=await fetch('/admin/activate',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':k.value},body:JSON.stringify({email})});let d=await r.json();
@@ -125,10 +125,11 @@ class H(BaseHTTPRequestHandler):
             is_member=bool(member and mem_code and member["code"]==mem_code and member["expiry"]>time.time() and member["quota"]>0)
             if mem_code and not is_member:
                 return self.send(403,json.dumps({"error":"Kode akses tidak valid, kedaluwarsa, atau kuota habis."}),"application/json")
+            cached=q.lower() in CACHE and time.time()-CACHE[q.lower()][0]<CACHE_TTL
             try: rows=leads(q)
             except Exception:
                 return self.send(502,json.dumps({"error":"Pencarian gagal, coba lagi sebentar."}),"application/json")
-            if is_member and u.path=="/api": member["quota"]-=1; _save()
+            if is_member and u.path=="/api" and not cached: member["quota"]-=1; _save()
             if not is_member:
                 rows=[dict(r,email="",whatsapp="",deskripsi=(r.get("deskripsi","")[:90]+"…")) for r in rows[:3]]
             if u.path=="/api":
@@ -168,11 +169,11 @@ class H(BaseHTTPRequestHandler):
             email=str(body.get("email","")).strip().lower()
             if "@" not in email: return self.send(400,json.dumps({"error":"email invalid"}),"application/json")
             code=uuid.uuid4().hex[:10].upper()
-            MEMBERS[email]={"code":code,"expiry":time.time()+30*86400,"quota":100}; _save()
+            MEMBERS[email]={"code":code,"expiry":time.time()+30*86400,"quota":1000}; _save()
             for o in ORDERS.values():
                 if o.get("email","").lower()==email: o["status"]="paid"
             emailed=send_code_email(email,code)
-            return self.send(200,json.dumps({"ok":True,"email":email,"code":code,"quota":100,"emailed":emailed}),"application/json")
+            return self.send(200,json.dumps({"ok":True,"email":email,"code":code,"quota":1000,"emailed":emailed}),"application/json")
         if u.path=="/confirm":
             email=str(body.get("email","")).strip(); nama=str(body.get("nama","")).strip()[:80]
             proof=str(body.get("proof",""))[:1500000]

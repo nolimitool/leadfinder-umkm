@@ -56,9 +56,13 @@ footer{color:#475569;text-align:center;padding:34px 20px;border-top:1px solid rg
 <div style="max-width:640px;margin:14px auto 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><input id=mememail placeholder="Email member" style="flex:1;min-width:200px;border:1px solid #334155;border-radius:12px;padding:12px 14px;background:#1e293b;color:#fff"><input id=memcode placeholder="Kode akses dari email" style="flex:1;min-width:180px;border:1px solid #334155;border-radius:12px;padding:12px 14px;background:#1e293b;color:#fff;text-transform:uppercase"></div>
 <p style="color:#94a3b8;font-size:13px;text-align:center">Sudah bayar? Isi email + kode akses dari email kamu, lalu cari. Tanpa kode hanya pratinjau 3 bisnis tanpa kontak.</p>
 <p class=chips>Coba gratis: <a onclick="ex(this)">salon Bandung</a>·<a onclick="ex(this)">bengkel Surabaya</a>·<a onclick="ex(this)">kafe Yogyakarta</a>·<a onclick="ex(this)">distributor Semarang</a></p>
-<a id=csv href=#>⬇ Download CSV hasil ini</a><div id=o></div>
+<div id=tools style="display:none;max-width:900px;margin:18px auto 0;gap:8px;flex-wrap:wrap;justify-content:center">
+<button class=toolbtn onclick="filterRes('all')">Semua</button><button class=toolbtn onclick="filterRes('wa')">Ada WhatsApp</button><button class=toolbtn onclick="filterRes('email')">Ada Email</button>
+<button class=toolbtn onclick="copyWA()">Salin semua nomor WA</button><a id=csv href=# style="display:none">⬇ Download CSV</a></div>
+<div id=hist style="max-width:900px;margin:10px auto 0;text-align:center"></div><div id=o></div>
+<style>.toolbtn{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600}.toolbtn:hover{background:#2563eb;color:#fff}#csv{background:#059669;color:#fff;border-radius:999px;padding:9px 16px;text-decoration:none;font-weight:700}.histchip{display:inline-block;background:#0f172a;border:1px solid #334155;color:#94a3b8;border-radius:999px;padding:5px 12px;margin:3px;cursor:pointer;font-size:13px}</style>
 <div class=stats>
-<div class=stat><b>10 lead</b><span>per pencarian, lengkap kontak</span></div>
+<div class=stat><b>20 lead</b><span>per pencarian, lengkap kontak</span></div>
 <div class=stat><b>&lt; 60 detik</b><span>dari ketik sampai siap chat</span></div>
 <div class=stat><b>Rp490</b><span>per pencarian di paket bulanan</span></div>
 <div class=stat><b>CSV</b><span>export ke Excel / CRM</span></div>
@@ -92,7 +96,7 @@ footer{color:#475569;text-align:center;padding:34px 20px;border-top:1px solid rg
 <p class=lead2>Satu paket, semua fitur. Batal kapan saja.</p>
 <div class=pricebox>
 <div class=price>Rp49.000<small>/bulan</small></div>
-<ul><li>100 pencarian lead</li><li>Email & WhatsApp tiap bisnis</li><li>Export CSV tanpa batas</li><li>Semua kota di Indonesia</li><li>Batal kapan saja</li></ul>
+<ul><li>1.000 pencarian lead</li><li>20 bisnis per pencarian</li><li>Pencarian ulang gratis, tidak potong kuota</li><li>Email & WhatsApp tiap bisnis</li><li>Export CSV tanpa batas</li><li>Semua kota di Indonesia</li><li>Batal kapan saja</li></ul>
 <input id=payemail type=email placeholder="Email kamu" style="width:100%;background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.3);border-radius:12px;padding:14px 16px;margin-bottom:12px">
 <a class=bigbtn href=# onclick="showQris(event)">Bayar QRIS Rp49.000</a><p id=paymsg style="color:#94a3b8;font-size:14px"></p>
 <div id=qrisbox style="display:none;margin-top:20px;background:#fff;border-radius:18px;padding:18px"><img src=/qris.jpg alt="QRIS DANA Bisnis Rp49.000" style="width:100%;max-width:340px;border-radius:12px">
@@ -111,10 +115,16 @@ function ex(a){q.value=a.textContent;go(new Event('submit'))}
 async function go(e){e.preventDefault();btn.textContent='Mencari…';btn.disabled=true;o.innerHTML='<p style="text-align:center;color:#94a3b8">Mengambil data bisnis dan kontaknya…</p>';o.scrollIntoView({behavior:'smooth',block:'center'});
 try{localStorage.setItem('lf_email',mememail.value);localStorage.setItem('lf_code',memcode.value);let r=await fetch('/api?q='+encodeURIComponent(q.value),{headers:{'X-Member-Email':mememail.value.trim(),'X-Member-Code':memcode.value.trim()}});let d=await r.json();
 if(!Array.isArray(d)){o.innerHTML='<div class=lead><b>Ups, pencarian belum bisa jalan.</b><small>'+esc(d.error||'Coba lagi sebentar.')+'</small></div>';csv.style.display='none'}
-else{csv.href='/csv?q='+encodeURIComponent(q.value);csv.style.display='inline-block';
-o.innerHTML='<p style="color:#94a3b8">'+d.length+' bisnis ditemukan untuk “'+esc(q.value)+'”</p>'+d.map(x=>`<div class=lead><b>${esc(x.nama)}</b><br><a href="${esc(x.website)}" target=_blank rel=noopener>${esc(x.website)}</a><br>${x.email?`<a class=tag href="mailto:${esc(x.email)}">✉ ${esc(x.email)}</a>`:''}${x.whatsapp?`<a class=tag href="https://wa.me/${esc(String(x.whatsapp).replace(/^0/,'62').replace(/\D/g,''))}" target=_blank rel=noopener>💬 ${esc(x.whatsapp)}</a>`:''}<small>${esc(x.deskripsi)}</small></div>`).join('')}}
+else{window._rows=d;document.getElementById('tools').style.display='flex';csv.href='/csv?q='+encodeURIComponent(q.value);csv.style.display='inline-block';
+let hist=JSON.parse(localStorage.getItem('lf_hist')||'[]');hist=[q.value,...hist.filter(x=>x!==q.value)].slice(0,8);localStorage.setItem('lf_hist',JSON.stringify(hist));renderHist();renderRows(d);
+}}
 catch(err){o.innerHTML='<div class=lead><b>Gagal memuat.</b><small>Coba lagi sebentar.</small></div>'}
 btn.textContent='Cari Lead →';btn.disabled=false}
+function renderHist(){let hist=JSON.parse(localStorage.getItem('lf_hist')||'[]');document.getElementById('hist').innerHTML=hist.length?'<small style="color:#64748b">Terakhir dicari:</small> '+hist.map(x=>`<span class=histchip onclick="q.value='${x.replace(/'/g,'')}';go(new Event('submit'))">${esc(x)}</span>`).join(''):''}
+function renderRows(d){o.innerHTML='<p style="color:#94a3b8;text-align:center">'+d.length+' bisnis ditemukan untuk “'+esc(q.value)+'”</p>'+d.map(x=>`<div class=lead><b>${esc(x.nama)}</b><br><a href="${esc(x.website)}" target=_blank rel=noopener>${esc(x.website)}</a><br>${x.email?`<a class=tag href="mailto:${esc(x.email)}">✉ ${esc(x.email)}</a>`:''}${x.whatsapp?`<a class=tag href="https://wa.me/${esc(String(x.whatsapp).replace(/^0/,'62').replace(/\D/g,''))}?text=${encodeURIComponent('Halo, saya menemukan bisnis Anda lewat LeadFinder. Saya ingin menawarkan kerja sama.')}" target=_blank rel=noopener>💬 Chat WhatsApp</a>`:''}<small>${esc(x.deskripsi)}</small></div>`).join('')}
+function filterRes(t){let d=window._rows||[];renderRows(t==='wa'?d.filter(x=>x.whatsapp):t==='email'?d.filter(x=>x.email):d)}
+function copyWA(){let nums=(window._rows||[]).filter(x=>x.whatsapp).map(x=>x.whatsapp);navigator.clipboard.writeText(nums.join('\n'));alert(nums.length+' nomor WhatsApp tersalin')}
+renderHist();
 async function pay(e){e.preventDefault();const em=document.getElementById('payemail').value.trim(),msg=document.getElementById('paymsg');
 if(!em.includes('@')){msg.textContent='Isi email dulu ya.';return}
 msg.textContent='Membuat pembayaran…';
