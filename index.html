@@ -100,7 +100,7 @@ footer{color:#94a3b8;text-align:center;padding:30px;font-size:14px}
 <option value=plus>Plus — Rp14.000 · 300 pencarian</option>
 <option value=pro selected>Pro — Rp20.000 · 1.000 pencarian</option></select>
 <a class=bigbtn href=# onclick="showQris(event)">Bayar QRIS</a><p class=msg id=paymsg></p>
-<div id=qrisbox><img src=/qris.jpg alt="QRIS DANA Bisnis Rp49.000">
+<div id=qrisbox><img id=qrisimg src=/qris-pro.jpg alt="QRIS DANA Bisnis Rp49.000">
 <p class=msg>Scan QRIS, bayar sesuai nominal plan yang dipilih, lalu konfirmasi di bawah.</p>
 <input id=paynama placeholder="Nama pengirim (sesuai e-wallet/bank)">
 <label style="display:block;font-size:14px;color:#475569;margin-bottom:12px">Upload bukti bayar <input id=payproof type=file accept="image/*"></label>
@@ -136,7 +136,7 @@ catch(err){o.innerHTML='<div class=card><b>Gagal memuat.</b><small>Coba lagi seb
 btn.textContent='Cari Lead';btn.disabled=false}
 function showQris(e){e.preventDefault();const em=document.getElementById('payemail').value.trim(),msg=document.getElementById('paymsg');
 if(!em.includes('@')){msg.textContent='Isi email dulu ya.';return}
-document.getElementById('qrisbox').style.display='block';msg.textContent=''}
+document.getElementById('qrisimg').src='/qris-'+document.getElementById('payplan').value+'.jpg';document.getElementById('qrisbox').style.display='block';msg.textContent=''}
 async function confirmPay(e){e.preventDefault();const em=document.getElementById('payemail').value.trim(),m=document.getElementById('confirmmsg');
 const nama=document.getElementById('paynama').value.trim();if(nama.length<3){m.textContent='Isi nama pengirim dulu.';return}
 let proof='';const f=document.getElementById('payproof').files[0];

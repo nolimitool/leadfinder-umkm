@@ -143,6 +143,11 @@ class H(BaseHTTPRequestHandler):
         if u.path=="/admin/orders":
             if not ADMIN_KEY or self.headers.get("X-Admin-Key")!=ADMIN_KEY: return self.send(403,json.dumps({"error":"forbidden"}),"application/json")
             return self.send(200,json.dumps({"orders":ORDERS,"members":MEMBERS,"accounts":sorted(ACCOUNTS.keys())}),"application/json")
+        if u.path.startswith("/qris-"):
+            fn={"lite":"qris-lite.jpg","plus":"qris-plus.jpg","pro":"qris-pro.jpg"}.get(u.path[6:-4],"qris.jpg")
+            p=os.path.join(os.path.dirname(__file__),fn)
+            if not os.path.exists(p): p=os.path.join(os.path.dirname(__file__),"qris.jpg")
+            return self.send(200,open(p,"rb").read(),"image/jpeg")
         if u.path=="/qris.jpg":
             return self.send(200,open(os.path.join(os.path.dirname(__file__),"qris.jpg"),"rb").read(),"image/jpeg")
         self.send(200,PAGE,"text/html")
