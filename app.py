@@ -12,14 +12,14 @@ DATA_FILE=os.environ.get("DATA_FILE","/tmp/leadfinder-data.json")
 _lock=threading.Lock()
 def _load():
     try:
-        d=json.load(open(DATA_FILE)); return d.get("orders",{}),d.get("members",{})
-    except Exception: return {},{}
+        d=json.load(open(DATA_FILE)); return d.get("orders",{}),d.get("members",{}),d.get("accounts",{})
+    except Exception: return {},{},{}
 def _save():
     try:
         os.makedirs(os.path.dirname(DATA_FILE),exist_ok=True)
-        with _lock: json.dump({"orders":ORDERS,"members":{k:{kk:vv for kk,vv in v.items()} for k,v in MEMBERS.items()}},open(DATA_FILE,"w"))
+        with _lock: json.dump({"accounts":ACCOUNTS,"orders":ORDERS,"members":{k:{kk:vv for kk,vv in v.items()} for k,v in MEMBERS.items()}},open(DATA_FILE,"w"))
     except Exception: pass
-ORDERS,_saved_members=_load()
+ORDERS,_saved_members,_saved_accounts=_load()
 TG_TOKEN=os.environ.get("TELEGRAM_BOT_TOKEN","")
 TG_CHAT=os.environ.get("TELEGRAM_CHAT_ID","")
 ADMIN_KEY=os.environ.get("ADMIN_KEY","")
@@ -52,7 +52,7 @@ def send_code_email(email,code):
         return True
     except Exception as e:
         globals()['LAST_EMAIL_ERROR']=type(e).__name__+': '+str(e)[:250]; return False
-MEMBERS=_saved_members  # email -> {code, expiry, quota}
+MEMBERS=_saved_members; ACCOUNTS=_saved_accounts  # email -> {code, expiry, quota}
 def notify(text):
     if not TG_TOKEN or not TG_CHAT: return
     try:
@@ -169,11 +169,23 @@ class H(BaseHTTPRequestHandler):
             email=str(body.get("email","")).strip().lower()
             if "@" not in email: return self.send(400,json.dumps({"error":"email invalid"}),"application/json")
             code=uuid.uuid4().hex[:10].upper()
-            MEMBERS[email]={"code":code,"expiry":time.time()+30*86400,"quota":1000}; _save()
+            old=MEMBERS.get(email,{}); MEMBERS[email]={"code":code,"expiry":time.time()+30*86400,"quota":1000}; _save()
             for o in ORDERS.values():
                 if o.get("email","").lower()==email: o["status"]="paid"
             emailed=send_code_email(email,code)
             return self.send(200,json.dumps({"ok":True,"email":email,"code":code,"quota":1000,"emailed":emailed}),"application/json")
+        if u.path in ("/register","/login"):
+            email=str(body.get("email","")).strip().lower(); pw=str(body.get("password",""))
+            if "@" not in email or len(pw)<6: return self.send(400,json.dumps({"error":"Email valid dan password minimal 6 karakter."}),"application/json")
+            h=hashlib.sha256((email+":"+pw).encode()).hexdigest()
+            if u.path=="/register":
+                if email in ACCOUNTS: return self.send(409,json.dumps({"error":"Email sudah terdaftar, silakan login."}),"application/json")
+                ACCOUNTS[email]={"pw":h,"ts":time.time()}; _save()
+            elif ACCOUNTS.get(email,{}).get("pw")!=h:
+                return self.send(401,json.dumps({"error":"Email atau password salah."}),"application/json")
+            m=MEMBERS.get(email)
+            active=bool(m and m["expiry"]>time.time() and m["quota"]>0)
+            return self.send(200,json.dumps({"ok":True,"email":email,"active":active,"code":m["code"] if active else "","quota":m["quota"] if active else 0}),"application/json")
         if u.path=="/confirm":
             email=str(body.get("email","")).strip(); nama=str(body.get("nama","")).strip()[:80]
             proof=str(body.get("proof",""))[:1500000]

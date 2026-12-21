@@ -50,9 +50,15 @@ footer{color:#94a3b8;text-align:center;padding:28px;font-size:14px}
 <form class=search onsubmit="go(event)"><input id=q placeholder="Contoh: klinik gigi Jakarta" required><button id=btn>Cari Lead</button></form>
 <p class=examples>Coba: <a onclick="ex(this)">salon Bandung</a> · <a onclick="ex(this)">bengkel Surabaya</a> · <a onclick="ex(this)">kafe Yogyakarta</a> · <a onclick="ex(this)">distributor Semarang</a></p>
 <div id=memberstatus style="display:none;background:#dcfce7;border:1px solid #86efac;color:#166534;border-radius:12px;padding:12px 16px;margin:18px 0;font-weight:700"></div>
-<details id=memberbox><summary>Sudah berlangganan? Masukkan kode akses sekali saja</summary>
+<details id=memberbox><summary>Login / Daftar akun</summary>
+<p>Daftar sekali dengan email dan password, lalu login di HP mana pun. Setelah bayar dan aktivasi, akunmu otomatis jadi member.</p>
+<div class=member><input id=accemail type=email placeholder="Email"><input id=accpw type=password placeholder="Password (min. 6 karakter)"></div>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class=toolbtn onclick="auth('/login')" style="background:#2563eb;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:700;cursor:pointer">Login</button>
+<button onclick="auth('/register')" style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:12px 22px;font-weight:700;cursor:pointer">Daftar</button></div>
+<p class=msg id=accmsg></p>
+<details style="border:0;padding:8px 0;margin:8px 0"><summary style="font-size:14px;color:#64748b">Punya kode akses dari email?</summary>
 <p>Isi email dan kode dari email aktivasi kamu. Tersimpan di browser ini, cukup sekali. Tanpa kode, hasil hanya pratinjau 3 bisnis tanpa kontak.</p>
-<div class=member><input id=mememail type=email placeholder="Email member"><input id=memcode placeholder="Kode akses" style="text-transform:uppercase"></div></details>
+<div class=member><input id=mememail type=email placeholder="Email member"><input id=memcode placeholder="Kode akses" style="text-transform:uppercase"></div></details></details>
 <div id=hist></div>
 <div class=tools id=tools><button onclick="filterRes('all')">Semua</button><button onclick="filterRes('wa')">Ada WhatsApp</button><button onclick="filterRes('email')">Ada Email</button><button onclick="copyWA()">Salin nomor WA</button><a id=csv href=#>Download CSV</a></div>
 <div id=o></div>
@@ -113,5 +119,13 @@ m.textContent='Mengirim konfirmasi…';
 try{let r=await fetch('/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,nama:nama,proof:proof})});let d=await r.json();
 m.textContent=d.ok?('Konfirmasi diterima, kode order '+d.code+'. Kode akses dikirim ke email kamu setelah pembayaran terverifikasi.'):(d.error||'Gagal, coba lagi.')}
 catch(err){m.textContent='Gagal, coba lagi.'}}
+async function auth(path){let m=document.getElementById('accmsg');m.textContent='Memproses…';
+try{let r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:accemail.value.trim(),password:accpw.value})});let d=await r.json();
+if(!d.ok){m.textContent=d.error||'Gagal.';return}
+localStorage.setItem('lf_email',d.email);mememail.value=d.email;document.getElementById('payemail').value=d.email;
+if(d.active){localStorage.setItem('lf_code',d.code);memcode.value=d.code;memberUI();m.textContent='Login berhasil, member aktif. Sisa kuota '+d.quota+'.'}
+else m.textContent='Akun siap. Bayar QRIS di bawah dengan email yang sama, setelah aktivasi kamu otomatis jadi member.'}
+catch(e){m.textContent='Gagal, coba lagi.'}}
+const accemail=document.getElementById('accemail'),accpw=document.getElementById('accpw');
 renderHist();
 </script></body></html>
