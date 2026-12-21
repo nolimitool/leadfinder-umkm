@@ -1,6 +1,6 @@
 <!doctype html><html lang=id><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>LeadFinder UMKM — Cari Pelanggan Bisnis dalam Detik</title>
-<meta name=description content="Temukan bisnis Indonesia lengkap dengan email dan WhatsApp. 1.000 pencarian, 20 lead per pencarian, Rp49.000/bulan.">
+<meta name=description content="Temukan bisnis Indonesia lengkap dengan email dan WhatsApp. 1.000 pencarian, 20 lead per pencarian, mulai Rp7.000/bulan.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7fb;color:#0b1220}
@@ -91,13 +91,17 @@ footer{color:#94a3b8;text-align:center;padding:30px;font-size:14px}
 <div class=feat><b>Semua kota</b><span>di seluruh Indonesia</span></div>
 </section>
 <section class=price id=harga>
-<div><h2>Satu harga, semua fitur</h2><div class=amount>Rp49.000<small>/bulan</small></div>
-<ul><li>1.000 pencarian lead</li><li>20 bisnis per pencarian</li><li>Email &amp; WhatsApp tiap bisnis</li><li>Export CSV</li><li>Aktivasi lewat email setelah bayar</li></ul></div>
+<div><h2>Satu harga, semua fitur</h2><div class=amount>Rp7.000<small>/bulan</small></div>
+<ul><li>Plan Lite Rp7.000: 100 pencarian</li><li>Plan Plus Rp14.000: 300 pencarian</li><li>Plan Pro Rp20.000: 1.000 pencarian</li><li>20 bisnis per pencarian</li><li>Email &amp; WhatsApp tiap bisnis</li><li>Export CSV</li><li>Aktivasi lewat email setelah bayar</li></ul></div>
 <div class=paybox>
 <input id=payemail type=email placeholder="Email kamu">
-<a class=bigbtn href=# onclick="showQris(event)">Bayar QRIS Rp49.000</a><p class=msg id=paymsg></p>
+<select id=payplan style="width:100%;border:1px solid #d7dce8;border-radius:12px;padding:14px 15px;margin-bottom:10px;font-size:15px;font-family:inherit;background:#fff">
+<option value=lite>Lite — Rp7.000 · 100 pencarian</option>
+<option value=plus>Plus — Rp14.000 · 300 pencarian</option>
+<option value=pro selected>Pro — Rp20.000 · 1.000 pencarian</option></select>
+<a class=bigbtn href=# onclick="showQris(event)">Bayar QRIS</a><p class=msg id=paymsg></p>
 <div id=qrisbox><img src=/qris.jpg alt="QRIS DANA Bisnis Rp49.000">
-<p class=msg>Scan, bayar Rp49.000, lalu konfirmasi di bawah.</p>
+<p class=msg>Scan QRIS, bayar sesuai nominal plan yang dipilih, lalu konfirmasi di bawah.</p>
 <input id=paynama placeholder="Nama pengirim (sesuai e-wallet/bank)">
 <label style="display:block;font-size:14px;color:#475569;margin-bottom:12px">Upload bukti bayar <input id=payproof type=file accept="image/*"></label>
 <a class=bigbtn href=# onclick="confirmPay(event)">Sudah Bayar, Konfirmasi</a><p class=msg id=confirmmsg></p></div>
@@ -138,7 +142,7 @@ const nama=document.getElementById('paynama').value.trim();if(nama.length<3){m.t
 let proof='';const f=document.getElementById('payproof').files[0];
 if(f){proof=await new Promise(res=>{const rd=new FileReader();rd.onload=()=>res(rd.result);rd.readAsDataURL(f)})}
 m.textContent='Mengirim konfirmasi…';
-try{let r=await fetch('/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,nama:nama,proof:proof})});let d=await r.json();
+try{let r=await fetch('/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,nama:nama,proof:proof,plan:document.getElementById('payplan').value})});let d=await r.json();
 m.textContent=d.ok?('Konfirmasi diterima, kode order '+d.code+'. Kode akses dikirim ke email kamu setelah pembayaran terverifikasi.'):(d.error||'Gagal, coba lagi.')}
 catch(err){m.textContent='Gagal, coba lagi.'}}
 async function auth(path){let m=document.getElementById('accmsg');m.textContent='Memproses…';

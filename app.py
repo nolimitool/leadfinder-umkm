@@ -27,14 +27,14 @@ SMTP_USER=os.environ.get("SMTP_USER",""); SMTP_PASS=os.environ.get("SMTP_APP_PAS
 def send_code_email(email,code):
     if BREVO_KEY:
         try:
-            payload={"sender":{"name":"LeadFinder UMKM","email":SMTP_USER or "opetdev06@gmail.com"},"to":[{"email":email}],"subject":"Kode Akses LeadFinder UMKM Kamu","textContent":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 1.000 pencarian.\n\nEmail: "+email+"\nKlik link ini untuk langsung aktif, tanpa input apa pun:\nhttps://leadfinder-umkm-production.up.railway.app/?email="+email+"&code="+code+"\n\nKode akses kamu: "+code+"\n\nSimpan email ini baik-baik."}
+            payload={"sender":{"name":"LeadFinder UMKM","email":SMTP_USER or "opetdev06@gmail.com"},"to":[{"email":email}],"subject":"Kode Akses LeadFinder UMKM Kamu","textContent":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan pencarian sesuai plan.\n\nEmail: "+email+"\nKlik link ini untuk langsung aktif, tanpa input apa pun:\nhttps://leadfinder-umkm-production.up.railway.app/?email="+email+"&code="+code+"\n\nKode akses kamu: "+code+"\n\nSimpan email ini baik-baik."}
             req=urllib.request.Request("https://api.brevo.com/v3/smtp/email",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","api-key":BREVO_KEY})
             urllib.request.urlopen(req,timeout=20).read(); return True
         except Exception as e:
             globals()['LAST_EMAIL_ERROR']=type(e).__name__+': '+str(e)[:150]+' '+(e.read().decode(errors='ignore')[:250] if hasattr(e,'read') else ''); return False
     if RESEND_KEY:
         try:
-            payload={"from":FROM_EMAIL,"to":[email],"subject":"Kode Akses LeadFinder UMKM Kamu","text":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 1.000 pencarian.\n\nEmail: "+email+"\nKlik link ini untuk langsung aktif, tanpa input apa pun:\nhttps://leadfinder-umkm-production.up.railway.app/?email="+email+"&code="+code+"\n\nKode akses kamu: "+code+"\n\nSimpan email ini baik-baik."}
+            payload={"from":FROM_EMAIL,"to":[email],"subject":"Kode Akses LeadFinder UMKM Kamu","text":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan pencarian sesuai plan.\n\nEmail: "+email+"\nKlik link ini untuk langsung aktif, tanpa input apa pun:\nhttps://leadfinder-umkm-production.up.railway.app/?email="+email+"&code="+code+"\n\nKode akses kamu: "+code+"\n\nSimpan email ini baik-baik."}
             req=urllib.request.Request("https://api.resend.com/emails",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+RESEND_KEY})
             urllib.request.urlopen(req,timeout=20).read(); return True
         except Exception as e:
@@ -42,7 +42,7 @@ def send_code_email(email,code):
     if not SMTP_USER or not SMTP_PASS: return False
     try:
         m=EmailMessage(); m["From"]=SMTP_USER; m["To"]=email; m["Subject"]="Kode Akses LeadFinder UMKM Kamu"
-        m.set_content("Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 1.000 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik.\n\nLeadFinder UMKM")
+        m.set_content("Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan pencarian sesuai plan.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik.\n\nLeadFinder UMKM")
         try:
             with smtplib.SMTP_SSL("smtp.gmail.com",465,timeout=20) as s:
                 s.login(SMTP_USER,SMTP_PASS); s.send_message(m)
@@ -103,12 +103,12 @@ ADMIN_PAGE="""<!doctype html><meta charset=utf-8><meta name=viewport content="wi
 async function testmail(){let r=await fetch('/admin/test-email',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':k.value},body:JSON.stringify({email:'opetdev06@gmail.com'})});let d=await r.json();alert(JSON.stringify(d))}
 async function load(){let r=await fetch('/admin/orders',{headers:{'X-Admin-Key':k.value}});let d=await r.json();
 if(d.error){o.textContent='Key salah.';return}
-let rows=Object.entries(d.orders).map(([code,x])=>`<div style="background:#1e293b;border-radius:14px;padding:16px;margin:10px 0"><b>${x.email||''}</b> · ${x.status} · ${code}<br>Nama pengirim: <b>${x.nama||'-'}</b> · ${new Date(x.ts*1000).toLocaleString('id-ID')}<br>${x.proof?`<img src="${x.proof}" style="max-width:280px;border-radius:10px;margin-top:10px">`:'<i>Tidak ada bukti upload</i>'}<br><button onclick="act('${x.email}')" style="margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:#059669;color:#fff;font-weight:700">Aktivasi 30 hari / 1.000 pencarian</button></div>`).join('');
+let rows=Object.entries(d.orders).map(([code,x])=>`<div style="background:#1e293b;border-radius:14px;padding:16px;margin:10px 0"><b>${x.email||''}</b> · ${x.status} · ${code}<br>Nama pengirim: <b>${x.nama||'-'}</b> · ${new Date(x.ts*1000).toLocaleString('id-ID')}<br>${x.proof?`<img src="${x.proof}" style="max-width:280px;border-radius:10px;margin-top:10px">`:'<i>Tidak ada bukti upload</i>'}<br><button onclick="act('${x.email}')" style="margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:#059669;color:#fff;font-weight:700">Aktivasi 30 hari / pencarian sesuai plan</button></div>`).join('');
 let acc=(d.accounts||[]).map(e=>{let m=d.members[e];let aktif=m&&m.expiry*1000>Date.now();
 return `<div style="background:${aktif?'#14532d':'#1e293b'};border-radius:14px;padding:16px;margin:10px 0"><b>${e}</b> · ${aktif?('MEMBER AKTIF · sisa kuota '+m.quota):'FREE / belum berlangganan'}<br>${aktif?'':`<button onclick="act('${e}')" style="margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:#059669;color:#fff;font-weight:700">Aktivasi berlangganan</button>`}</div>`}).join('');
 let mem=Object.entries(d.members).map(([e,m])=>`<div style="background:#14532d;border-radius:14px;padding:16px;margin:10px 0"><b>${e}</b><br>Kode akses: <b>${m.code}</b> · sisa kuota ${m.quota}</div>`).join('');
 o.innerHTML='<h2>Akun terdaftar</h2>'+(acc||'<p>Belum ada akun.</p>')+'<h2>Konfirmasi masuk</h2>'+(rows||'<p>Belum ada.</p>')+'<h2>Member aktif</h2>'+(mem||'<p>Belum ada.</p>')}
-async function act(email){let r=await fetch('/admin/activate',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':k.value},body:JSON.stringify({email})});let d=await r.json();
+async function act(email){let plan=prompt('Plan: lite (Rp7rb/100), plus (Rp14rb/300), pro (Rp20rb/1000)','pro');if(!plan)return;let r=await fetch('/admin/activate',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':k.value},body:JSON.stringify({email,plan})});let d=await r.json();
 alert(d.ok?(d.emailed?('Aktif! Kode otomatis terkirim ke '+email):('Aktif, tapi email otomatis belum jalan. Kode: '+d.code)):'Gagal');load()}
 </script>"""
 class H(BaseHTTPRequestHandler):
@@ -170,12 +170,12 @@ class H(BaseHTTPRequestHandler):
             if not ADMIN_KEY or self.headers.get("X-Admin-Key")!=ADMIN_KEY: return self.send(403,json.dumps({"error":"forbidden"}),"application/json")
             email=str(body.get("email","")).strip().lower()
             if "@" not in email: return self.send(400,json.dumps({"error":"email invalid"}),"application/json")
-            code=uuid.uuid4().hex[:10].upper()
-            old=MEMBERS.get(email,{}); MEMBERS[email]={"code":code,"expiry":time.time()+30*86400,"quota":1000}; _save()
+            code=uuid.uuid4().hex[:10].upper(); plan=str(body.get("plan","pro")); quota={"lite":100,"plus":300,"pro":1000}.get(plan,1000)
+            old=MEMBERS.get(email,{}); MEMBERS[email]={"code":code,"expiry":time.time()+30*86400,"quota":quota,"plan":plan}; _save()
             for o in ORDERS.values():
                 if o.get("email","").lower()==email: o["status"]="paid"
             emailed=send_code_email(email,code)
-            return self.send(200,json.dumps({"ok":True,"email":email,"code":code,"quota":1000,"emailed":emailed}),"application/json")
+            return self.send(200,json.dumps({"ok":True,"email":email,"code":code,"quota":quota,"plan":plan,"emailed":emailed}),"application/json")
         if u.path in ("/register","/login"):
             email=str(body.get("email","")).strip().lower(); pw=str(body.get("password",""))
             if "@" not in email or len(pw)<6: return self.send(400,json.dumps({"error":"Email valid dan password minimal 6 karakter."}),"application/json")
@@ -194,8 +194,8 @@ class H(BaseHTTPRequestHandler):
             if "@" not in email: return self.send(400,json.dumps({"error":"Email tidak valid."}),"application/json")
             if len(nama)<3: return self.send(400,json.dumps({"error":"Isi nama pengirim sesuai akun pembayaran."}),"application/json")
             code="LF-"+uuid.uuid4().hex[:8].upper()
-            ORDERS[code]={"email":email,"nama":nama,"proof":proof,"status":"awaiting_manual","ts":time.time()}; _save()
-            notify("💰 Konfirmasi bayar LeadFinder\nEmail: "+email+"\nNama pengirim: "+nama+"\nKode: "+code+"\nNominal: Rp49.000\nCocokkan nama+jam di mutasi DANA, cek bukti di panel admin, lalu aktivasi.")
+            ORDERS[code]={"email":email,"nama":nama,"proof":proof,"plan":str(body.get("plan","pro")),"status":"awaiting_manual","ts":time.time()}; _save()
+            notify("💰 Konfirmasi bayar LeadFinder\nEmail: "+email+"\nNama pengirim: "+nama+"\nKode: "+code+"\nPlan: "+str(body.get("plan","pro"))+"\nCocokkan nama+jam di mutasi DANA, cek bukti di panel admin, lalu aktivasi.")
             return self.send(200,json.dumps({"ok":True,"code":code}),"application/json")
         if u.path=="/midtrans/callback":
             oid=str(body.get("order_id","")); status=str(body.get("transaction_status",""))
