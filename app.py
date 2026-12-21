@@ -19,7 +19,7 @@ def send_code_email(email,code):
             req=urllib.request.Request("https://api.brevo.com/v3/smtp/email",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","api-key":BREVO_KEY})
             urllib.request.urlopen(req,timeout=20).read(); return True
         except Exception as e:
-            globals()['LAST_EMAIL_ERROR']=type(e).__name__+': '+str(e)[:250]; return False
+            globals()['LAST_EMAIL_ERROR']=type(e).__name__+': '+str(e)[:150]+' '+(e.read().decode(errors='ignore')[:250] if hasattr(e,'read') else ''); return False
     if RESEND_KEY:
         try:
             payload={"from":FROM_EMAIL,"to":[email],"subject":"Kode Akses LeadFinder UMKM Kamu","text":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 100 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik."}
@@ -142,7 +142,7 @@ class H(BaseHTTPRequestHandler):
         if u.path=="/admin/test-email":
             if not ADMIN_KEY or self.headers.get("X-Admin-Key")!=ADMIN_KEY: return self.send(403,json.dumps({"error":"forbidden"}),"application/json")
             ok=send_code_email(str(body.get("email","opetdev06@gmail.com")),"TEST123")
-            return self.send(200,json.dumps({"ok":ok,"smtp_user_set":bool(SMTP_USER),"smtp_pass_set":bool(SMTP_PASS),"resend_set":bool(RESEND_KEY),"error":globals().get("LAST_EMAIL_ERROR","")}),"application/json")
+            return self.send(200,json.dumps({"ok":ok,"smtp_user_set":bool(SMTP_USER),"smtp_pass_set":bool(SMTP_PASS),"resend_set":bool(RESEND_KEY),"brevo_set":bool(BREVO_KEY),"error":globals().get("LAST_EMAIL_ERROR","")}),"application/json")
         if u.path=="/admin/activate":
             if not ADMIN_KEY or self.headers.get("X-Admin-Key")!=ADMIN_KEY: return self.send(403,json.dumps({"error":"forbidden"}),"application/json")
             email=str(body.get("email","")).strip().lower()
