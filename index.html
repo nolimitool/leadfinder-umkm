@@ -49,7 +49,8 @@ footer{color:#94a3b8;text-align:center;padding:28px;font-size:14px}
 <p class=sub>Ketik kategori dan kota. LeadFinder menemukan bisnisnya, lalu mengambil email dan WhatsApp mereka. Kamu tinggal chat dan tawarkan.</p>
 <form class=search onsubmit="go(event)"><input id=q placeholder="Contoh: klinik gigi Jakarta" required><button id=btn>Cari Lead</button></form>
 <p class=examples>Coba: <a onclick="ex(this)">salon Bandung</a> · <a onclick="ex(this)">bengkel Surabaya</a> · <a onclick="ex(this)">kafe Yogyakarta</a> · <a onclick="ex(this)">distributor Semarang</a></p>
-<details id=memberbox><summary>Sudah berlangganan? Masukkan kode akses</summary>
+<div id=memberstatus style="display:none;background:#dcfce7;border:1px solid #86efac;color:#166534;border-radius:12px;padding:12px 16px;margin:18px 0;font-weight:700"></div>
+<details id=memberbox><summary>Sudah berlangganan? Masukkan kode akses sekali saja</summary>
 <p>Isi email dan kode dari email aktivasi kamu. Tersimpan di browser ini, cukup sekali. Tanpa kode, hasil hanya pratinjau 3 bisnis tanpa kontak.</p>
 <div class=member><input id=mememail type=email placeholder="Email member"><input id=memcode placeholder="Kode akses" style="text-transform:uppercase"></div></details>
 <div id=hist></div>
@@ -78,7 +79,12 @@ footer{color:#94a3b8;text-align:center;padding:28px;font-size:14px}
 const q=document.getElementById('q'),o=document.getElementById('o'),btn=document.getElementById('btn'),csv=document.getElementById('csv');
 const mememail=document.getElementById('mememail'),memcode=document.getElementById('memcode');
 mememail.value=localStorage.getItem('lf_email')||'';memcode.value=localStorage.getItem('lf_code')||'';
-if(memcode.value)document.getElementById('memberbox').open=true;
+function memberUI(){let on=mememail.value.includes('@')&&memcode.value.trim().length>=6;let st=document.getElementById('memberstatus');
+st.style.display=on?'block':'none';st.innerHTML=on?('✓ Member aktif: '+esc(mememail.value)+' — tinggal cari, tidak perlu input lagi. <a href=# onclick="logoutMember(event)" style="color:#166534">Ganti akun</a>'):'';
+document.getElementById('memberbox').style.display=on?'none':'block'}
+function logoutMember(e){e.preventDefault();mememail.value='';memcode.value='';localStorage.removeItem('lf_email');localStorage.removeItem('lf_code');memberUI()}
+[mememail,memcode].forEach(el=>el.addEventListener('input',()=>{localStorage.setItem('lf_email',mememail.value);localStorage.setItem('lf_code',memcode.value);memberUI()}));
+memberUI();
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ex(a){q.value=a.textContent;go(new Event('submit'))}
 function renderHist(){let h=JSON.parse(localStorage.getItem('lf_hist')||'[]');document.getElementById('hist').innerHTML=h.length?'<small style="color:#94a3b8">Terakhir:</small> '+h.map(x=>`<span class=histchip onclick="q.value='${x.replace(/'/g,'')}';go(new Event('submit'))">${esc(x)}</span>`).join(''):''}
