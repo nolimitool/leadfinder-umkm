@@ -53,6 +53,8 @@ footer{color:#475569;text-align:center;padding:34px 20px;border-top:1px solid rg
 <h1>Berhenti cari pelanggan<br>manual. <span>Temukan dalam detik.</span></h1>
 <p class=sub>Ketik kategori dan kota — LeadFinder menemukan bisnisnya dan mengambil email serta WhatsApp mereka. Kamu tinggal chat, tawarkan, closing.</p>
 <form onsubmit="go(event)"><input id=q placeholder="Contoh: klinik gigi Jakarta" required><button id=btn>Cari Lead →</button></form>
+<div style="max-width:640px;margin:14px auto 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><input id=mememail placeholder="Email member" style="flex:1;min-width:200px;border:1px solid #334155;border-radius:12px;padding:12px 14px;background:#1e293b;color:#fff"><input id=memcode placeholder="Kode akses dari email" style="flex:1;min-width:180px;border:1px solid #334155;border-radius:12px;padding:12px 14px;background:#1e293b;color:#fff;text-transform:uppercase"></div>
+<p style="color:#94a3b8;font-size:13px;text-align:center">Sudah bayar? Isi email + kode akses dari email kamu, lalu cari. Tanpa kode hanya pratinjau 3 bisnis tanpa kontak.</p>
 <p class=chips>Coba gratis: <a onclick="ex(this)">salon Bandung</a>·<a onclick="ex(this)">bengkel Surabaya</a>·<a onclick="ex(this)">kafe Yogyakarta</a>·<a onclick="ex(this)">distributor Semarang</a></p>
 <a id=csv href=#>⬇ Download CSV hasil ini</a><div id=o></div>
 <div class=stats>
@@ -103,11 +105,11 @@ footer{color:#475569;text-align:center;padding:34px 20px;border-top:1px solid rg
 </main>
 <footer>LeadFinder UMKM · Hackmas 2026 · Powered by Context.dev</footer>
 <script>
-const q=document.getElementById('q'),o=document.getElementById('o'),csv=document.getElementById('csv'),btn=document.getElementById('btn');
+const mememail=document.getElementById('mememail'),memcode=document.getElementById('memcode');mememail.value=localStorage.getItem('lf_email')||'';memcode.value=localStorage.getItem('lf_code')||'';const q=document.getElementById('q'),o=document.getElementById('o'),csv=document.getElementById('csv'),btn=document.getElementById('btn');
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ex(a){q.value=a.textContent;go(new Event('submit'))}
 async function go(e){e.preventDefault();btn.textContent='Mencari…';btn.disabled=true;o.innerHTML='<p style="text-align:center;color:#94a3b8">Mengambil data bisnis dan kontaknya…</p>';o.scrollIntoView({behavior:'smooth',block:'center'});
-try{let r=await fetch('/api?q='+encodeURIComponent(q.value));let d=await r.json();
+try{localStorage.setItem('lf_email',mememail.value);localStorage.setItem('lf_code',memcode.value);let r=await fetch('/api?q='+encodeURIComponent(q.value),{headers:{'X-Member-Email':mememail.value.trim(),'X-Member-Code':memcode.value.trim()}});let d=await r.json();
 if(!Array.isArray(d)){o.innerHTML='<div class=lead><b>Ups, pencarian belum bisa jalan.</b><small>'+esc(d.error||'Coba lagi sebentar.')+'</small></div>';csv.style.display='none'}
 else{csv.href='/csv?q='+encodeURIComponent(q.value);csv.style.display='inline-block';
 o.innerHTML='<p style="color:#94a3b8">'+d.length+' bisnis ditemukan untuk “'+esc(q.value)+'”</p>'+d.map(x=>`<div class=lead><b>${esc(x.nama)}</b><br><a href="${esc(x.website)}" target=_blank rel=noopener>${esc(x.website)}</a><br>${x.email?`<a class=tag href="mailto:${esc(x.email)}">✉ ${esc(x.email)}</a>`:''}${x.whatsapp?`<a class=tag href="https://wa.me/${esc(String(x.whatsapp).replace(/^0/,'62').replace(/\D/g,''))}" target=_blank rel=noopener>💬 ${esc(x.whatsapp)}</a>`:''}<small>${esc(x.deskripsi)}</small></div>`).join('')}}

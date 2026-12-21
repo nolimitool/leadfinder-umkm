@@ -108,9 +108,17 @@ class H(BaseHTTPRequestHandler):
                 return self.send(503,json.dumps({"error":"Pencarian belum aktif. Coba lagi nanti."}),"application/json")
             if not q:
                 return self.send(400,json.dumps({"error":"Isi kategori dan kota dulu."}),"application/json")
+            mem_email=(self.headers.get("X-Member-Email") or "").strip().lower(); mem_code=(self.headers.get("X-Member-Code") or "").strip().upper()
+            member=MEMBERS.get(mem_email) if mem_email else None
+            is_member=bool(member and mem_code and member["code"]==mem_code and member["expiry"]>time.time() and member["quota"]>0)
+            if mem_code and not is_member:
+                return self.send(403,json.dumps({"error":"Kode akses tidak valid, kedaluwarsa, atau kuota habis."}),"application/json")
             try: rows=leads(q)
             except Exception:
                 return self.send(502,json.dumps({"error":"Pencarian gagal, coba lagi sebentar."}),"application/json")
+            if is_member and u.path=="/api": member["quota"]-=1
+            if not is_member:
+                rows=[dict(r,email="",whatsapp="",deskripsi=(r.get("deskripsi","")[:90]+"…")) for r in rows[:3]]
             if u.path=="/api":
                 return self.send(200,json.dumps(rows),"application/json")
             s=io.StringIO(); w=csv.DictWriter(s,fieldnames=["nama","website","email","whatsapp","deskripsi"]); w.writeheader(); w.writerows(rows)
