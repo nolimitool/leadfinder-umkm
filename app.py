@@ -74,8 +74,9 @@ ADMIN_PAGE="""<!doctype html><meta charset=utf-8><meta name=viewport content="wi
 <h1>Admin LeadFinder</h1><p>Masukkan ADMIN_KEY, lihat konfirmasi masuk, klik Aktivasi. Kode akses pelanggan muncul untuk kamu kirim ke emailnya.</p>
 <input id=k type=password placeholder=ADMIN_KEY style="width:70%;padding:12px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#fff">
 <button onclick=load() style="padding:12px 20px;border-radius:10px;border:0;background:#2563eb;color:#fff;font-weight:700">Muat</button>
-<div id=o style="margin-top:20px"></div>
+<button onclick=testmail() style="padding:12px 20px;border-radius:10px;border:0;background:#7c3aed;color:#fff;font-weight:700;margin-left:8px">Tes Email</button><div id=o style="margin-top:20px"></div>
 <script>
+async function testmail(){let r=await fetch('/admin/test-email',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':k.value},body:JSON.stringify({email:'opetdev06@gmail.com'})});let d=await r.json();alert(JSON.stringify(d))}
 async function load(){let r=await fetch('/admin/orders',{headers:{'X-Admin-Key':k.value}});let d=await r.json();
 if(d.error){o.textContent='Key salah.';return}
 let rows=Object.entries(d.orders).map(([code,x])=>`<div style="background:#1e293b;border-radius:14px;padding:16px;margin:10px 0"><b>${x.email||''}</b> · ${x.status} · ${code}<br>Nama pengirim: <b>${x.nama||'-'}</b> · ${new Date(x.ts*1000).toLocaleString('id-ID')}<br>${x.proof?`<img src="${x.proof}" style="max-width:280px;border-radius:10px;margin-top:10px">`:'<i>Tidak ada bukti upload</i>'}<br><button onclick="act('${x.email}')" style="margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:#059669;color:#fff;font-weight:700">Aktivasi 30 hari / 100 pencarian</button></div>`).join('');
