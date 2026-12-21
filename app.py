@@ -11,8 +11,15 @@ ORDERS={}
 TG_TOKEN=os.environ.get("TELEGRAM_BOT_TOKEN","")
 TG_CHAT=os.environ.get("TELEGRAM_CHAT_ID","")
 ADMIN_KEY=os.environ.get("ADMIN_KEY","")
-SMTP_USER=os.environ.get("SMTP_USER",""); SMTP_PASS=os.environ.get("SMTP_APP_PASSWORD","").replace(" ","") or os.environ.get("SMTP_KEY","").replace(" ",""); RESEND_KEY=os.environ.get("RESEND_API_KEY",""); FROM_EMAIL=os.environ.get("FROM_EMAIL","LeadFinder UMKM <onboarding@resend.dev>")
+SMTP_USER=os.environ.get("SMTP_USER",""); SMTP_PASS=os.environ.get("SMTP_APP_PASSWORD","").replace(" ","") or os.environ.get("SMTP_KEY","").replace(" ",""); RESEND_KEY=os.environ.get("RESEND_API_KEY",""); FROM_EMAIL=os.environ.get("FROM_EMAIL","LeadFinder UMKM <onboarding@resend.dev>"); BREVO_KEY=os.environ.get("BREVO_API_KEY","")
 def send_code_email(email,code):
+    if BREVO_KEY:
+        try:
+            payload={"sender":{"name":"LeadFinder UMKM","email":SMTP_USER or "opetdev06@gmail.com"},"to":[{"email":email}],"subject":"Kode Akses LeadFinder UMKM Kamu","textContent":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 100 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik."}
+            req=urllib.request.Request("https://api.brevo.com/v3/smtp/email",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","api-key":BREVO_KEY})
+            urllib.request.urlopen(req,timeout=20).read(); return True
+        except Exception as e:
+            globals()['LAST_EMAIL_ERROR']=type(e).__name__+': '+str(e)[:250]; return False
     if RESEND_KEY:
         try:
             payload={"from":FROM_EMAIL,"to":[email],"subject":"Kode Akses LeadFinder UMKM Kamu","text":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 100 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik."}
