@@ -104,8 +104,10 @@ async function testmail(){let r=await fetch('/admin/test-email',{method:'POST',h
 async function load(){let r=await fetch('/admin/orders',{headers:{'X-Admin-Key':k.value}});let d=await r.json();
 if(d.error){o.textContent='Key salah.';return}
 let rows=Object.entries(d.orders).map(([code,x])=>`<div style="background:#1e293b;border-radius:14px;padding:16px;margin:10px 0"><b>${x.email||''}</b> · ${x.status} · ${code}<br>Nama pengirim: <b>${x.nama||'-'}</b> · ${new Date(x.ts*1000).toLocaleString('id-ID')}<br>${x.proof?`<img src="${x.proof}" style="max-width:280px;border-radius:10px;margin-top:10px">`:'<i>Tidak ada bukti upload</i>'}<br><button onclick="act('${x.email}')" style="margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:#059669;color:#fff;font-weight:700">Aktivasi 30 hari / 1.000 pencarian</button></div>`).join('');
+let acc=(d.accounts||[]).map(e=>{let m=d.members[e];let aktif=m&&m.expiry*1000>Date.now();
+return `<div style="background:${aktif?'#14532d':'#1e293b'};border-radius:14px;padding:16px;margin:10px 0"><b>${e}</b> · ${aktif?('MEMBER AKTIF · sisa kuota '+m.quota):'FREE / belum berlangganan'}<br>${aktif?'':`<button onclick="act('${e}')" style="margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:#059669;color:#fff;font-weight:700">Aktivasi berlangganan</button>`}</div>`}).join('');
 let mem=Object.entries(d.members).map(([e,m])=>`<div style="background:#14532d;border-radius:14px;padding:16px;margin:10px 0"><b>${e}</b><br>Kode akses: <b>${m.code}</b> · sisa kuota ${m.quota}</div>`).join('');
-o.innerHTML='<h2>Konfirmasi masuk</h2>'+(rows||'<p>Belum ada.</p>')+'<h2>Member aktif</h2>'+(mem||'<p>Belum ada.</p>')}
+o.innerHTML='<h2>Akun terdaftar</h2>'+(acc||'<p>Belum ada akun.</p>')+'<h2>Konfirmasi masuk</h2>'+(rows||'<p>Belum ada.</p>')+'<h2>Member aktif</h2>'+(mem||'<p>Belum ada.</p>')}
 async function act(email){let r=await fetch('/admin/activate',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':k.value},body:JSON.stringify({email})});let d=await r.json();
 alert(d.ok?(d.emailed?('Aktif! Kode otomatis terkirim ke '+email):('Aktif, tapi email otomatis belum jalan. Kode: '+d.code)):'Gagal');load()}
 </script>"""
@@ -140,7 +142,7 @@ class H(BaseHTTPRequestHandler):
             return self.send(200,ADMIN_PAGE,"text/html")
         if u.path=="/admin/orders":
             if not ADMIN_KEY or self.headers.get("X-Admin-Key")!=ADMIN_KEY: return self.send(403,json.dumps({"error":"forbidden"}),"application/json")
-            return self.send(200,json.dumps({"orders":ORDERS,"members":MEMBERS}),"application/json")
+            return self.send(200,json.dumps({"orders":ORDERS,"members":MEMBERS,"accounts":sorted(ACCOUNTS.keys())}),"application/json")
         if u.path=="/qris.jpg":
             return self.send(200,open(os.path.join(os.path.dirname(__file__),"qris.jpg"),"rb").read(),"image/jpeg")
         self.send(200,PAGE,"text/html")
