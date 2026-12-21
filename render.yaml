@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: leadfinder-umkm
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python3 app.py
+    envVars:
+      - key: CONTEXT_DEV_API_KEY
+        sync: false
