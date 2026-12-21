@@ -1,4 +1,5 @@
-import os,json,re,urllib.request,csv,io,time,hashlib,base64,uuid
+import os,json,re,urllib.request,csv,io,time,hashlib,base64,uuid,smtplib
+from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler,HTTPServer
 from urllib.parse import urlparse,parse_qs
 KEY=os.environ.get("CONTEXT_DEV_API_KEY","")
@@ -10,6 +11,16 @@ ORDERS={}
 TG_TOKEN=os.environ.get("TELEGRAM_BOT_TOKEN","")
 TG_CHAT=os.environ.get("TELEGRAM_CHAT_ID","")
 ADMIN_KEY=os.environ.get("ADMIN_KEY","")
+SMTP_USER=os.environ.get("SMTP_USER",""); SMTP_PASS=os.environ.get("SMTP_APP_PASSWORD","")
+def send_code_email(email,code):
+    if not SMTP_USER or not SMTP_PASS: return False
+    try:
+        m=EmailMessage(); m["From"]=SMTP_USER; m["To"]=email; m["Subject"]="Kode Akses LeadFinder UMKM Kamu"
+        m.set_content("Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 100 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik.\n\nLeadFinder UMKM")
+        with smtplib.SMTP_SSL("smtp.gmail.com",465,timeout=20) as s:
+            s.login(SMTP_USER,SMTP_PASS); s.send_message(m)
+        return True
+    except Exception: return False
 MEMBERS={}  # email -> {code, expiry, quota}
 def notify(text):
     if not TG_TOKEN or not TG_CHAT: return
@@ -64,7 +75,7 @@ let rows=Object.entries(d.orders).map(([code,x])=>`<div style="background:#1e293
 let mem=Object.entries(d.members).map(([e,m])=>`<div style="background:#14532d;border-radius:14px;padding:16px;margin:10px 0"><b>${e}</b><br>Kode akses: <b>${m.code}</b> · sisa kuota ${m.quota}</div>`).join('');
 o.innerHTML='<h2>Konfirmasi masuk</h2>'+(rows||'<p>Belum ada.</p>')+'<h2>Member aktif</h2>'+(mem||'<p>Belum ada.</p>')}
 async function act(email){let r=await fetch('/admin/activate',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':k.value},body:JSON.stringify({email})});let d=await r.json();
-alert(d.ok?('Aktif! Kirim kode ini ke '+email+': '+d.code):'Gagal');load()}
+alert(d.ok?(d.emailed?('Aktif! Kode otomatis terkirim ke '+email):('Aktif, tapi email otomatis belum jalan. Kode: '+d.code)):'Gagal');load()}
 </script>"""
 class H(BaseHTTPRequestHandler):
     def send(self,code,body,ct):
@@ -116,7 +127,8 @@ class H(BaseHTTPRequestHandler):
             MEMBERS[email]={"code":code,"expiry":time.time()+30*86400,"quota":100}
             for o in ORDERS.values():
                 if o.get("email","").lower()==email: o["status"]="paid"
-            return self.send(200,json.dumps({"ok":True,"email":email,"code":code,"quota":100}),"application/json")
+            emailed=send_code_email(email,code)
+            return self.send(200,json.dumps({"ok":True,"email":email,"code":code,"quota":100,"emailed":emailed}),"application/json")
         if u.path=="/confirm":
             email=str(body.get("email","")).strip(); nama=str(body.get("nama","")).strip()[:80]
             proof=str(body.get("proof",""))[:1500000]
