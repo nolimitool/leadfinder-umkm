@@ -91,8 +91,9 @@ footer{color:#475569;text-align:center;padding:34px 20px;border-top:1px solid rg
 <div class=pricebox>
 <div class=price>Rp49.000<small>/bulan</small></div>
 <ul><li>100 pencarian lead</li><li>Email & WhatsApp tiap bisnis</li><li>Export CSV tanpa batas</li><li>Semua kota di Indonesia</li><li>Batal kapan saja</li></ul>
-<a class=bigbtn href="mailto:opetdev06@gmail.com?subject=Langganan%20LeadFinder%20UMKM">Langganan Sekarang</a>
-<p style="color:#64748b;font-size:13px;margin:16px 0 0">Pembayaran via transfer / e-wallet. Aktivasi manual &lt; 1 jam kerja.</p>
+<input id=payemail type=email placeholder="Email kamu" style="width:100%;background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.3);border-radius:12px;padding:14px 16px;margin-bottom:12px">
+<a class=bigbtn href=# onclick="pay(event)">Bayar QRIS Rp49.000</a><p id=paymsg style="color:#94a3b8;font-size:14px"></p>
+<p style="color:#64748b;font-size:13px;margin:16px 0 0">QRIS, GoPay, ShopeePay, transfer bank. Aktivasi otomatis setelah pembayaran.</p>
 </div>
 </main>
 <footer>LeadFinder UMKM · Hackmas 2026 · Powered by Context.dev</footer>
@@ -107,4 +108,12 @@ else{csv.href='/csv?q='+encodeURIComponent(q.value);csv.style.display='inline-bl
 o.innerHTML='<p style="color:#94a3b8">'+d.length+' bisnis ditemukan untuk “'+esc(q.value)+'”</p>'+d.map(x=>`<div class=lead><b>${esc(x.nama)}</b><br><a href="${esc(x.website)}" target=_blank rel=noopener>${esc(x.website)}</a><br>${x.email?`<a class=tag href="mailto:${esc(x.email)}">✉ ${esc(x.email)}</a>`:''}${x.whatsapp?`<a class=tag href="https://wa.me/${esc(String(x.whatsapp).replace(/^0/,'62').replace(/\D/g,''))}" target=_blank rel=noopener>💬 ${esc(x.whatsapp)}</a>`:''}<small>${esc(x.deskripsi)}</small></div>`).join('')}}
 catch(err){o.innerHTML='<div class=lead><b>Gagal memuat.</b><small>Coba lagi sebentar.</small></div>'}
 btn.textContent='Cari Lead →';btn.disabled=false}
+async function pay(e){e.preventDefault();const em=document.getElementById('payemail').value.trim(),msg=document.getElementById('paymsg');
+if(!em.includes('@')){msg.textContent='Isi email dulu ya.';return}
+msg.textContent='Membuat pembayaran…';
+try{let r=await fetch('/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})});let d=await r.json();
+if(!d.token){msg.textContent=d.error||'Pembayaran belum aktif.';return}
+let sc=document.createElement('script');sc.src=d.production?'https://app.midtrans.com/snap/snap.js':'https://app.sandbox.midtrans.com/snap/snap.js';sc.dataset.clientKey=d.client_key;
+sc.onload=()=>window.snap.pay(d.token,{onSuccess:()=>msg.textContent='Pembayaran berhasil! Akun kamu aktif.',onPending:()=>msg.textContent='Menunggu pembayaran…',onError:()=>msg.textContent='Pembayaran gagal, coba lagi.'});
+document.head.appendChild(sc)}catch(err){msg.textContent='Gagal, coba lagi.'}}
 </script>

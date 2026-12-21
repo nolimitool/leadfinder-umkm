@@ -1,7 +1,20 @@
-import os,json,re,urllib.request,csv,io,time
+import os,json,re,urllib.request,csv,io,time,hashlib,base64,uuid
 from http.server import BaseHTTPRequestHandler,HTTPServer
 from urllib.parse import urlparse,parse_qs
 KEY=os.environ.get("CONTEXT_DEV_API_KEY","")
+MID_SERVER=os.environ.get("MIDTRANS_SERVER_KEY","")
+MID_CLIENT=os.environ.get("MIDTRANS_CLIENT_KEY","")
+MID_PROD=os.environ.get("MIDTRANS_PRODUCTION","")=="1"
+PRICE=49000
+ORDERS={}
+def midtrans_token(email):
+    oid="LF-"+uuid.uuid4().hex[:16]
+    payload={"transaction_details":{"order_id":oid,"gross_amount":PRICE},"item_details":[{"id":"leadfinder-1bln","price":PRICE,"quantity":1,"name":"LeadFinder UMKM 1 bulan"}],"customer_details":{"email":email},"enabled_payments":["qris","gopay","shopeepay","bank_transfer","echannel"]}
+    base="https://app.midtrans.com" if MID_PROD else "https://app.sandbox.midtrans.com"
+    req=urllib.request.Request(base+"/snap/v1/transactions",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","Accept":"application/json","Authorization":"Basic "+base64.b64encode((MID_SERVER+":").encode()).decode()})
+    with urllib.request.urlopen(req,timeout=30) as r: d=json.load(r)
+    ORDERS[oid]={"email":email,"status":"pending","ts":time.time()}
+    return oid,d["token"]
 CACHE={}  # query -> (timestamp, rows); CSV reuses search result, no double credit spend
 CACHE_TTL=900
 def ctx(path,payload):
@@ -47,5 +60,29 @@ class H(BaseHTTPRequestHandler):
             s=io.StringIO(); w=csv.DictWriter(s,fieldnames=["nama","website","email","whatsapp","deskripsi"]); w.writeheader(); w.writerows(rows)
             return self.send(200,s.getvalue(),"text/csv")
         self.send(200,PAGE,"text/html")
+    def do_POST(self):
+        u=urlparse(self.path); n=int(self.headers.get("Content-Length","0")); raw=self.rfile.read(n) if n else b"{}"
+        try: body=json.loads(raw or b"{}")
+        except Exception: body={}
+        if u.path=="/pay":
+            if not MID_SERVER: return self.send(503,json.dumps({"error":"Pembayaran belum aktif."}),"application/json")
+            email=str(body.get("email","")).strip()
+            if "@" not in email: return self.send(400,json.dumps({"error":"Isi email yang valid."}),"application/json")
+            try:
+                oid,token=midtrans_token(email)
+                return self.send(200,json.dumps({"order_id":oid,"token":token,"client_key":MID_CLIENT,"production":MID_PROD}),"application/json")
+            except Exception:
+                return self.send(502,json.dumps({"error":"Gagal membuat pembayaran, coba lagi."}),"application/json")
+        if u.path=="/midtrans/callback":
+            oid=str(body.get("order_id","")); status=str(body.get("transaction_status",""))
+            gross=str(body.get("gross_amount","")); sig=str(body.get("signature_key",""))
+            expect=hashlib.sha512((oid+str(body.get("status_code",""))+gross+MID_SERVER).encode()).hexdigest()
+            if not MID_SERVER or sig!=expect: return self.send(403,"bad signature","text/plain")
+            if status in ("settlement","capture"):
+                ORDERS.setdefault(oid,{})["status"]="paid"; ORDERS[oid]["paid_ts"]=time.time()
+            elif status in ("expire","cancel","deny"):
+                ORDERS.setdefault(oid,{})["status"]=status
+            return self.send(200,"ok","text/plain")
+        self.send(404,"not found","text/plain")
     def log_message(self,*a): pass
 if __name__=="__main__": HTTPServer(("0.0.0.0",int(os.environ.get("PORT","8787"))),H).serve_forever()
