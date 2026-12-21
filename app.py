@@ -7,7 +7,19 @@ MID_SERVER=os.environ.get("MIDTRANS_SERVER_KEY","")
 MID_CLIENT=os.environ.get("MIDTRANS_CLIENT_KEY","")
 MID_PROD=os.environ.get("MIDTRANS_PRODUCTION","")=="1" or (MID_SERVER.startswith("Mid-") and not MID_SERVER.startswith("SB-"))
 PRICE=49000
-ORDERS={}
+import threading
+DATA_FILE=os.environ.get("DATA_FILE","/tmp/leadfinder-data.json")
+_lock=threading.Lock()
+def _load():
+    try:
+        d=json.load(open(DATA_FILE)); return d.get("orders",{}),d.get("members",{})
+    except Exception: return {},{}
+def _save():
+    try:
+        os.makedirs(os.path.dirname(DATA_FILE),exist_ok=True)
+        with _lock: json.dump({"orders":ORDERS,"members":{k:{kk:vv for kk,vv in v.items()} for k,v in MEMBERS.items()}},open(DATA_FILE,"w"))
+    except Exception: pass
+ORDERS,_saved_members=_load()
 TG_TOKEN=os.environ.get("TELEGRAM_BOT_TOKEN","")
 TG_CHAT=os.environ.get("TELEGRAM_CHAT_ID","")
 ADMIN_KEY=os.environ.get("ADMIN_KEY","")
@@ -40,7 +52,7 @@ def send_code_email(email,code):
         return True
     except Exception as e:
         globals()['LAST_EMAIL_ERROR']=type(e).__name__+': '+str(e)[:250]; return False
-MEMBERS={}  # email -> {code, expiry, quota}
+MEMBERS=_saved_members  # email -> {code, expiry, quota}
 def notify(text):
     if not TG_TOKEN or not TG_CHAT: return
     try:
@@ -116,7 +128,7 @@ class H(BaseHTTPRequestHandler):
             try: rows=leads(q)
             except Exception:
                 return self.send(502,json.dumps({"error":"Pencarian gagal, coba lagi sebentar."}),"application/json")
-            if is_member and u.path=="/api": member["quota"]-=1
+            if is_member and u.path=="/api": member["quota"]-=1; _save()
             if not is_member:
                 rows=[dict(r,email="",whatsapp="",deskripsi=(r.get("deskripsi","")[:90]+"…")) for r in rows[:3]]
             if u.path=="/api":
@@ -156,7 +168,7 @@ class H(BaseHTTPRequestHandler):
             email=str(body.get("email","")).strip().lower()
             if "@" not in email: return self.send(400,json.dumps({"error":"email invalid"}),"application/json")
             code=uuid.uuid4().hex[:10].upper()
-            MEMBERS[email]={"code":code,"expiry":time.time()+30*86400,"quota":100}
+            MEMBERS[email]={"code":code,"expiry":time.time()+30*86400,"quota":100}; _save()
             for o in ORDERS.values():
                 if o.get("email","").lower()==email: o["status"]="paid"
             emailed=send_code_email(email,code)
@@ -167,7 +179,7 @@ class H(BaseHTTPRequestHandler):
             if "@" not in email: return self.send(400,json.dumps({"error":"Email tidak valid."}),"application/json")
             if len(nama)<3: return self.send(400,json.dumps({"error":"Isi nama pengirim sesuai akun pembayaran."}),"application/json")
             code="LF-"+uuid.uuid4().hex[:8].upper()
-            ORDERS[code]={"email":email,"nama":nama,"proof":proof,"status":"awaiting_manual","ts":time.time()}
+            ORDERS[code]={"email":email,"nama":nama,"proof":proof,"status":"awaiting_manual","ts":time.time()}; _save()
             notify("💰 Konfirmasi bayar LeadFinder\nEmail: "+email+"\nNama pengirim: "+nama+"\nKode: "+code+"\nNominal: Rp49.000\nCocokkan nama+jam di mutasi DANA, cek bukti di panel admin, lalu aktivasi.")
             return self.send(200,json.dumps({"ok":True,"code":code}),"application/json")
         if u.path=="/midtrans/callback":
