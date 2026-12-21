@@ -1,13 +1,51 @@
 <!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>LeadFinder UMKM — Cari Calon Pelanggan Bisnis</title>
-<body style="font-family:system-ui;max-width:820px;margin:40px auto;padding:0 16px;color:#111">
-<h1>LeadFinder UMKM</h1>
-<p>Cari calon pelanggan bisnis per kota & kategori dalam hitungan detik. Nama, website, email, WhatsApp — siap dihubungi.</p>
-<p><b>Rp49.000/bulan</b> · 100 pencarian · Export CSV · Batal kapan saja</p>
-<form onsubmit="go(event)"><input id=q placeholder="klinik gigi Jakarta" style="width:65%;padding:12px;font-size:16px">
-<button style="padding:12px 20px;font-size:16px">Cari Lead</button></form>
-<p><a id=csv href=#>Download CSV hasil ini</a></p><div id=o></div>
-<script>async function go(e){e.preventDefault();o.innerHTML='Mencari...';csv.href='/csv?q='+encodeURIComponent(q.value);
-let r=await fetch('/api?q='+encodeURIComponent(q.value));let d=await r.json();
-o.innerHTML=d.map(x=>`<div style="border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0">
-<b>${x.nama}</b><br><a href="${x.website}">${x.website}</a><br>${x.email||''} ${x.whatsapp||''}<br><small>${x.deskripsi||''}</small></div>`).join('')}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;background:linear-gradient(180deg,#eef4ff,#fff 55%)}
+nav{max-width:1080px;margin:auto;padding:22px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:20px}.logo span{color:#2563eb}.cta{background:#2563eb;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600}
+main{max-width:1080px;margin:auto;padding:56px 20px 80px;text-align:center}
+.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:20px 0 14px;letter-spacing:-.02em}h1 span{color:#2563eb}
+.sub{font-size:18px;color:#475569;max-width:640px;margin:0 auto 34px;line-height:1.6}
+form{display:flex;gap:10px;max-width:680px;margin:auto;background:#fff;padding:8px;border-radius:16px;box-shadow:0 20px 50px rgba(37,99,235,.18);border:1px solid #e2e8f0}
+input{flex:1;border:0;outline:0;font-size:16px;padding:12px 14px;min-width:0}
+button{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer}
+button:hover{background:#1d4ed8}.chips{margin:16px 0 0;color:#64748b;font-size:14px}.chips a{color:#2563eb;text-decoration:none;margin:0 6px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:64px 0 0;text-align:left}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:24px;box-shadow:0 6px 24px rgba(15,23,42,.05)}
+.card h3{margin:0 0 8px}.card p{margin:0;color:#475569;line-height:1.55}.price{font-size:34px;font-weight:800;color:#2563eb}
+#o{max-width:760px;margin:36px auto 0;text-align:left}.lead{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px 20px;margin:12px 0;box-shadow:0 6px 20px rgba(15,23,42,.05)}
+.lead b{font-size:17px}.lead a{color:#2563eb;text-decoration:none;word-break:break-all}.lead small{color:#64748b;line-height:1.5;display:block;margin-top:6px}
+.tag{display:inline-block;background:#ecfdf5;color:#047857;border-radius:999px;padding:3px 10px;font-size:13px;margin:8px 6px 0 0}
+#csv{display:none;margin-top:22px;color:#2563eb;font-weight:600}
+footer{color:#94a3b8;text-align:center;padding:28px;font-size:14px}
+@media(max-width:560px){form{flex-direction:column}button{width:100%}}
+</style>
+<nav><div class=logo>Lead<span>Finder</span> UMKM</div><a class=cta href=#harga>Mulai — Rp49rb/bln</a></nav>
+<main>
+<div class=badge>Untuk sales, agen, dan pemilik bisnis Indonesia</div>
+<h1>Cari calon pelanggan bisnis<br><span>dalam hitungan detik</span></h1>
+<p class=sub>Ketik kategori dan kota. LeadFinder menemukan bisnisnya, lalu mengambil nama, website, email, dan WhatsApp yang siap kamu hubungi hari ini juga.</p>
+<form onsubmit="go(event)"><input id=q placeholder="Contoh: klinik gigi Jakarta" required><button id=btn>Cari Lead</button></form>
+<p class=chips>Coba: <a onclick="ex(this)">salon Bandung</a>·<a onclick="ex(this)">bengkel Surabaya</a>·<a onclick="ex(this)">kafe Yogyakarta</a>·<a onclick="ex(this)">distributor Semarang</a></p>
+<a id=csv href=#>⬇ Download CSV hasil ini</a><div id=o></div>
+<div class=grid>
+<div class=card><h3>🔎 Pencarian cerdas</h3><p>Bukan daftar basi. Hasil diambil langsung dari web saat kamu mencari, per kategori dan kota.</p></div>
+<div class=card><h3>📇 Kontak siap hubungi</h3><p>Email dan WhatsApp diekstrak otomatis dari website tiap bisnis. Langsung chat, tanpa riset manual.</p></div>
+<div class=card><h3>📊 Export CSV</h3><p>Unduh semua hasil jadi spreadsheet untuk tim sales atau CRM kamu.</p></div>
+<div class=card id=harga><h3>Harga</h3><div class=price>Rp49.000<span style="font-size:16px;color:#64748b">/bulan</span></div><p>100 pencarian · Export CSV · Batal kapan saja</p></div>
+</div>
+</main>
+<footer>LeadFinder UMKM · Hackmas 2026 · Powered by Context.dev</footer>
+<script>
+const q=document.getElementById('q'),o=document.getElementById('o'),csv=document.getElementById('csv'),btn=document.getElementById('btn');
+function ex(a){q.value=a.textContent;go(new Event('submit'))}
+async function go(e){e.preventDefault();btn.textContent='Mencari…';btn.disabled=true;o.innerHTML='<p style="text-align:center;color:#64748b">Mengambil data bisnis dan kontaknya…</p>';
+try{let r=await fetch('/api?q='+encodeURIComponent(q.value));let d=await r.json();
+if(!Array.isArray(d)){o.innerHTML='<div class=lead><b>Ups.</b><small>'+(d.error||'Terjadi kesalahan, coba lagi.')+'</small></div>';csv.style.display='none'}
+else{csv.href='/csv?q='+encodeURIComponent(q.value);csv.style.display='inline-block';
+o.innerHTML=d.map(x=>`<div class=lead><b>${x.nama}</b><br><a href="${x.website}" target=_blank>${x.website}</a><br>${x.email?`<span class=tag>✉ ${x.email}</span>`:''}${x.whatsapp?`<span class=tag>💬 ${x.whatsapp}</span>`:''}<small>${x.deskripsi||''}</small></div>`).join('')||'<p>Tidak ada hasil.</p>'}}
+catch(err){o.innerHTML='<div class=lead><b>Gagal memuat.</b><small>Coba lagi sebentar.</small></div>'}
+btn.textContent='Cari Lead';btn.disabled=false}
+</script>
