@@ -95,7 +95,7 @@ footer{color:#475569;text-align:center;padding:34px 20px;border-top:1px solid rg
 <a class=bigbtn href=# onclick="showQris(event)">Bayar QRIS Rp49.000</a><p id=paymsg style="color:#94a3b8;font-size:14px"></p>
 <div id=qrisbox style="display:none;margin-top:20px;background:#fff;border-radius:18px;padding:18px"><img src=/qris.jpg alt="QRIS DANA Bisnis Rp49.000" style="width:100%;max-width:340px;border-radius:12px">
 <p style="color:#334155;font-size:14px;line-height:1.6">Scan pakai e-wallet atau m-banking apa pun, bayar <b>Rp49.000</b>, lalu konfirmasi:</p>
-<a id=confirmbtn class=bigbtn href=# target=_blank rel=noopener>Sudah Bayar, Konfirmasi</a></div>
+<a id=confirmbtn class=bigbtn href=# onclick="confirmPay(event)">Sudah Bayar, Konfirmasi</a><p id=confirmmsg style="color:#334155;font-size:14px"></p></div>
 <p style="color:#64748b;font-size:13px;margin:16px 0 0">QRIS semua e-wallet & m-banking. Konfirmasi setelah bayar, aktivasi < 1 jam kerja.</p>
 </div>
 </main>
@@ -122,6 +122,11 @@ document.head.appendChild(sc)}catch(err){msg.textContent='Gagal, coba lagi.'}}
 function showQris(e){e.preventDefault();const em=document.getElementById('payemail').value.trim(),msg=document.getElementById('paymsg');
 if(!em.includes('@')){msg.textContent='Isi email dulu ya.';return}
 document.getElementById('qrisbox').style.display='block';
-document.getElementById('confirmbtn').href='mailto:opetdev06@gmail.com?subject='+encodeURIComponent('Konfirmasi Bayar LeadFinder')+'&body='+encodeURIComponent('Halo, saya sudah bayar QRIS Rp49.000 untuk LeadFinder UMKM. Email aktivasi: '+em);
+
 document.getElementById('qrisbox').scrollIntoView({behavior:'smooth',block:'center'})}
+async function confirmPay(e){e.preventDefault();const em=document.getElementById('payemail').value.trim(),m=document.getElementById('confirmmsg');
+m.textContent='Mengirim konfirmasi…';
+try{let r=await fetch('/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})});let d=await r.json();
+m.textContent=d.ok?('Konfirmasi terkirim. Kode kamu: '+d.code+'. Aktivasi maks 1 jam kerja.'):(d.error||'Gagal, coba lagi.')}
+catch(err){m.textContent='Gagal, coba lagi.'}}
 </script>

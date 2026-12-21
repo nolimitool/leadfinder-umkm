@@ -7,6 +7,14 @@ MID_CLIENT=os.environ.get("MIDTRANS_CLIENT_KEY","")
 MID_PROD=os.environ.get("MIDTRANS_PRODUCTION","")=="1" or (MID_SERVER.startswith("Mid-") and not MID_SERVER.startswith("SB-"))
 PRICE=49000
 ORDERS={}
+TG_TOKEN=os.environ.get("TELEGRAM_BOT_TOKEN","")
+TG_CHAT=os.environ.get("TELEGRAM_CHAT_ID","")
+def notify(text):
+    if not TG_TOKEN or not TG_CHAT: return
+    try:
+        req=urllib.request.Request("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",data=json.dumps({"chat_id":TG_CHAT,"text":text}).encode(),headers={"Content-Type":"application/json"})
+        urllib.request.urlopen(req,timeout=15).read()
+    except Exception: pass
 def midtrans_token(email):
     oid="LF-"+uuid.uuid4().hex[:16]
     payload={"transaction_details":{"order_id":oid,"gross_amount":PRICE},"item_details":[{"id":"leadfinder-1bln","price":PRICE,"quantity":1,"name":"LeadFinder UMKM 1 bulan"}],"customer_details":{"email":email},"enabled_payments":["qris","gopay","shopeepay","bank_transfer","echannel"]}
@@ -78,6 +86,13 @@ class H(BaseHTTPRequestHandler):
                 return self.send(502,json.dumps({"error":"Midtrans menolak: "+detail}),"application/json")
             except Exception as e:
                 return self.send(502,json.dumps({"error":"Gagal membuat pembayaran: "+type(e).__name__}),"application/json")
+        if u.path=="/confirm":
+            email=str(body.get("email","")).strip()
+            if "@" not in email: return self.send(400,json.dumps({"error":"Email tidak valid."}),"application/json")
+            code="LF-"+uuid.uuid4().hex[:8].upper()
+            ORDERS[code]={"email":email,"status":"awaiting_manual","ts":time.time()}
+            notify("💰 Konfirmasi bayar LeadFinder\nEmail: "+email+"\nKode: "+code+"\nNominal: Rp49.000\nCek mutasi DANA Bisnis, lalu aktivasi.")
+            return self.send(200,json.dumps({"ok":True,"code":code}),"application/json")
         if u.path=="/midtrans/callback":
             oid=str(body.get("order_id","")); status=str(body.get("transaction_status",""))
             gross=str(body.get("gross_amount","")); sig=str(body.get("signature_key",""))
