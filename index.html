@@ -49,14 +49,14 @@ summary{cursor:pointer;font-weight:800}details p{color:#64748b;font-size:14px}
 .msg{font-size:14px;color:#52607a;min-height:20px}
 footer{color:#94a3b8;text-align:center;padding:30px;font-size:14px}
 </style></head><body>
-<header><div class=nav><div class=logo>Lead<span>Finder</span> UMKM</div><a href=#harga>Berlangganan</a></div></header>
+<header><div class=nav><div class=logo>Lead<span>Finder</span> UMKM</div><span><a href=# onclick="toggleLogin(event)" style="background:#fff;color:#4f46e5;box-shadow:none;border:1px solid #e0e7ff;margin-right:8px">Login</a><a href=#harga>Berlangganan</a></span></div></header>
 <section class=hero><div class=inner><div class=badge>🇮🇩 Database bisnis Indonesia · data langsung dari web</div>
 <h1>Cari pelanggan bisnis,<br><span>langsung dapat kontaknya.</span></h1>
 <p class=sub>Ketik kategori dan kota. LeadFinder menemukan bisnisnya, lalu mengambil email dan WhatsApp mereka. Kamu tinggal chat dan tawarkan.</p>
 <form class=search onsubmit="go(event)"><input id=q placeholder="Contoh: klinik gigi Jakarta" required><button id=btn>Cari Lead</button></form>
 <p class=examples>Coba: <a onclick="ex(this)">salon Bandung</a> · <a onclick="ex(this)">bengkel Surabaya</a> · <a onclick="ex(this)">kafe Yogyakarta</a> · <a onclick="ex(this)">distributor Semarang</a></p>
 <div id=memberstatus style="display:none;background:#dcfce7;border:1px solid #86efac;color:#166534;border-radius:12px;padding:12px 16px;margin:18px 0;font-weight:700"></div>
-<details id=memberbox><summary>Login / Daftar akun</summary>
+<details id=memberbox style="display:none"><summary>Login / Daftar akun</summary>
 <p>Daftar sekali dengan email dan password, lalu login di HP mana pun. Setelah bayar dan aktivasi, akunmu otomatis jadi member.</p>
 <div class=member><input id=accemail type=email placeholder="Email"><input id=accpw type=password placeholder="Password (min. 6 karakter)"></div>
 <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class=toolbtn onclick="auth('/login')" style="background:#2563eb;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:700;cursor:pointer">Login</button>
@@ -111,7 +111,7 @@ if(_p.get('email')&&_p.get('code')){localStorage.setItem('lf_email',_p.get('emai
 mememail.value=localStorage.getItem('lf_email')||'';memcode.value=localStorage.getItem('lf_code')||'';
 function memberUI(){let on=mememail.value.includes('@')&&memcode.value.trim().length>=6;let st=document.getElementById('memberstatus');
 st.style.display=on?'block':'none';st.innerHTML=on?('✓ Member aktif: '+esc(mememail.value)+' — tinggal cari, tidak perlu input lagi. <a href=# onclick="logoutMember(event)" style="color:#166534">Ganti akun</a>'):'';
-document.getElementById('memberbox').style.display=on?'none':'block'}
+if(on)document.getElementById('memberbox').style.display='none'}
 function logoutMember(e){e.preventDefault();mememail.value='';memcode.value='';localStorage.removeItem('lf_email');localStorage.removeItem('lf_code');memberUI()}
 [mememail,memcode].forEach(el=>el.addEventListener('input',()=>{localStorage.setItem('lf_email',mememail.value);localStorage.setItem('lf_code',memcode.value);memberUI()}));
 memberUI();
@@ -149,5 +149,6 @@ if(d.active){localStorage.setItem('lf_code',d.code);memcode.value=d.code;memberU
 else m.textContent='Akun siap. Bayar QRIS di bawah dengan email yang sama, setelah aktivasi kamu otomatis jadi member.'}
 catch(e){m.textContent='Gagal, coba lagi.'}}
 const accemail=document.getElementById('accemail'),accpw=document.getElementById('accpw');
+function toggleLogin(e){e.preventDefault();let b=document.getElementById('memberbox');b.style.display=b.style.display==='none'?'block':'none';b.open=true;b.scrollIntoView({behavior:'smooth'})}
 renderHist();
 </script></body></html>
