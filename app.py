@@ -11,8 +11,14 @@ ORDERS={}
 TG_TOKEN=os.environ.get("TELEGRAM_BOT_TOKEN","")
 TG_CHAT=os.environ.get("TELEGRAM_CHAT_ID","")
 ADMIN_KEY=os.environ.get("ADMIN_KEY","")
-SMTP_USER=os.environ.get("SMTP_USER",""); SMTP_PASS=os.environ.get("SMTP_APP_PASSWORD","")
+SMTP_USER=os.environ.get("SMTP_USER",""); SMTP_PASS=os.environ.get("SMTP_APP_PASSWORD",""); RESEND_KEY=os.environ.get("RESEND_API_KEY","")
 def send_code_email(email,code):
+    if RESEND_KEY:
+        try:
+            payload={"from":"LeadFinder UMKM <onboarding@resend.dev>","to":[email],"subject":"Kode Akses LeadFinder UMKM Kamu","text":"Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 100 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik."}
+            req=urllib.request.Request("https://api.resend.com/emails",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+RESEND_KEY})
+            urllib.request.urlopen(req,timeout=20).read(); return True
+        except Exception: return False
     if not SMTP_USER or not SMTP_PASS: return False
     try:
         m=EmailMessage(); m["From"]=SMTP_USER; m["To"]=email; m["Subject"]="Kode Akses LeadFinder UMKM Kamu"
