@@ -50,7 +50,7 @@ summary{cursor:pointer;font-weight:800}details p{color:#64748b;font-size:14px}
 footer{color:#94a3b8;text-align:center;padding:30px;font-size:14px}
 .plancard{min-height:230px;display:flex;flex-direction:column}.plancard span:last-child{line-height:1.9;font-size:15px}.examples a{background:#fff;border:1px solid #e0e7ff;padding:7px 14px;border-radius:999px;display:inline-block;margin:3px}.plancard{background:#fff;border:1px solid #dadce0;border-radius:24px;padding:28px;min-height:520px}
 .plancard b{color:#202124;font-size:30px}.plancard:hover{box-shadow:0 8px 28px rgba(60,64,67,.18)}
-</style></head><body>
+body[data-route=login] #memberbox,body[data-route=register] #memberbox,body[data-route=setting] #memberbox{display:block!important;max-width:520px;margin:48px auto}</style></head><body>
 <header><div class=nav><div class=logo>LeadFinder <span>UMKM</span></div><nav style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
 <a href=/home style="background:none;color:#334155;box-shadow:none;padding:8px 4px">Home</a>
 <a href=/search style="background:none;color:#334155;box-shadow:none;padding:8px 4px">Search</a>
@@ -177,7 +177,7 @@ catch(e){m.textContent='Gagal, coba lagi.'}}
 const accemail=document.getElementById('accemail'),accpw=document.getElementById('accpw');
 function toggleLogin(e){e.preventDefault();let b=document.getElementById('memberbox');b.style.display=b.style.display==='none'?'block':'none';b.open=true;b.scrollIntoView({behavior:'smooth'})}
 renderHist();
-(function(){let p=location.pathname.replace('/','')||'home';
+(function(){let p=location.pathname.replace('/','')||'home';document.body.dataset.route=p;
 document.querySelectorAll('[data-page]').forEach(el=>{el.style.display=el.dataset.page.split(' ').includes(p)?'':'none'});
 let mb=document.getElementById('memberbox');
 if(['login','register','setting'].includes(p)){mb.style.display='block';mb.open=true;document.querySelector('.hero').style.display='none'}
