@@ -4,7 +4,7 @@ from urllib.parse import urlparse,parse_qs
 KEY=os.environ.get("CONTEXT_DEV_API_KEY","")
 MID_SERVER=os.environ.get("MIDTRANS_SERVER_KEY","")
 MID_CLIENT=os.environ.get("MIDTRANS_CLIENT_KEY","")
-MID_PROD=os.environ.get("MIDTRANS_PRODUCTION","")=="1"
+MID_PROD=os.environ.get("MIDTRANS_PRODUCTION","")=="1" or (MID_SERVER.startswith("Mid-") and not MID_SERVER.startswith("SB-"))
 PRICE=49000
 ORDERS={}
 def midtrans_token(email):
