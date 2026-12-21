@@ -9,6 +9,8 @@ PRICE=49000
 ORDERS={}
 TG_TOKEN=os.environ.get("TELEGRAM_BOT_TOKEN","")
 TG_CHAT=os.environ.get("TELEGRAM_CHAT_ID","")
+ADMIN_KEY=os.environ.get("ADMIN_KEY","")
+MEMBERS={}  # email -> {code, expiry, quota}
 def notify(text):
     if not TG_TOKEN or not TG_CHAT: return
     try:
@@ -49,6 +51,21 @@ def leads(q):
     CACHE[q.lower()]=(time.time(),out)
     return out
 PAGE=open(os.path.join(os.path.dirname(__file__),"index.html")).read()
+ADMIN_PAGE="""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Admin LeadFinder</title>
+<body style="font-family:system-ui;max-width:760px;margin:32px auto;padding:0 16px;background:#0f172a;color:#e2e8f0">
+<h1>Admin LeadFinder</h1><p>Masukkan ADMIN_KEY, lihat konfirmasi masuk, klik Aktivasi. Kode akses pelanggan muncul untuk kamu kirim ke emailnya.</p>
+<input id=k type=password placeholder=ADMIN_KEY style="width:70%;padding:12px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#fff">
+<button onclick=load() style="padding:12px 20px;border-radius:10px;border:0;background:#2563eb;color:#fff;font-weight:700">Muat</button>
+<div id=o style="margin-top:20px"></div>
+<script>
+async function load(){let r=await fetch('/admin/orders',{headers:{'X-Admin-Key':k.value}});let d=await r.json();
+if(d.error){o.textContent='Key salah.';return}
+let rows=Object.entries(d.orders).map(([code,x])=>`<div style="background:#1e293b;border-radius:14px;padding:16px;margin:10px 0"><b>${x.email||''}</b> · ${x.status} · ${code}<br><button onclick="act('${x.email}')" style="margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:#059669;color:#fff;font-weight:700">Aktivasi 30 hari / 100 pencarian</button></div>`).join('');
+let mem=Object.entries(d.members).map(([e,m])=>`<div style="background:#14532d;border-radius:14px;padding:16px;margin:10px 0"><b>${e}</b><br>Kode akses: <b>${m.code}</b> · sisa kuota ${m.quota}</div>`).join('');
+o.innerHTML='<h2>Konfirmasi masuk</h2>'+(rows||'<p>Belum ada.</p>')+'<h2>Member aktif</h2>'+(mem||'<p>Belum ada.</p>')}
+async function act(email){let r=await fetch('/admin/activate',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':k.value},body:JSON.stringify({email})});let d=await r.json();
+alert(d.ok?('Aktif! Kirim kode ini ke '+email+': '+d.code):'Gagal');load()}
+</script>"""
 class H(BaseHTTPRequestHandler):
     def send(self,code,body,ct):
         b=body.encode() if isinstance(body,str) else body
@@ -67,6 +84,11 @@ class H(BaseHTTPRequestHandler):
                 return self.send(200,json.dumps(rows),"application/json")
             s=io.StringIO(); w=csv.DictWriter(s,fieldnames=["nama","website","email","whatsapp","deskripsi"]); w.writeheader(); w.writerows(rows)
             return self.send(200,s.getvalue(),"text/csv")
+        if u.path=="/admin":
+            return self.send(200,ADMIN_PAGE,"text/html")
+        if u.path=="/admin/orders":
+            if not ADMIN_KEY or self.headers.get("X-Admin-Key")!=ADMIN_KEY: return self.send(403,json.dumps({"error":"forbidden"}),"application/json")
+            return self.send(200,json.dumps({"orders":ORDERS,"members":MEMBERS}),"application/json")
         if u.path=="/qris.jpg":
             return self.send(200,open(os.path.join(os.path.dirname(__file__),"qris.jpg"),"rb").read(),"image/jpeg")
         self.send(200,PAGE,"text/html")
@@ -86,6 +108,15 @@ class H(BaseHTTPRequestHandler):
                 return self.send(502,json.dumps({"error":"Midtrans menolak: "+detail}),"application/json")
             except Exception as e:
                 return self.send(502,json.dumps({"error":"Gagal membuat pembayaran: "+type(e).__name__}),"application/json")
+        if u.path=="/admin/activate":
+            if not ADMIN_KEY or self.headers.get("X-Admin-Key")!=ADMIN_KEY: return self.send(403,json.dumps({"error":"forbidden"}),"application/json")
+            email=str(body.get("email","")).strip().lower()
+            if "@" not in email: return self.send(400,json.dumps({"error":"email invalid"}),"application/json")
+            code=uuid.uuid4().hex[:10].upper()
+            MEMBERS[email]={"code":code,"expiry":time.time()+30*86400,"quota":100}
+            for o in ORDERS.values():
+                if o.get("email","").lower()==email: o["status"]="paid"
+            return self.send(200,json.dumps({"ok":True,"email":email,"code":code,"quota":100}),"application/json")
         if u.path=="/confirm":
             email=str(body.get("email","")).strip()
             if "@" not in email: return self.send(400,json.dumps({"error":"Email tidak valid."}),"application/json")
