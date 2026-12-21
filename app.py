@@ -24,10 +24,15 @@ def send_code_email(email,code):
     try:
         m=EmailMessage(); m["From"]=SMTP_USER; m["To"]=email; m["Subject"]="Kode Akses LeadFinder UMKM Kamu"
         m.set_content("Halo,\n\nPembayaran kamu terkonfirmasi. Akun LeadFinder UMKM kamu aktif 30 hari dengan 100 pencarian.\n\nEmail: "+email+"\nKode akses: "+code+"\n\nSimpan kode ini baik-baik.\n\nLeadFinder UMKM")
-        with smtplib.SMTP_SSL("smtp.gmail.com",465,timeout=20) as s:
-            s.login(SMTP_USER,SMTP_PASS); s.send_message(m)
+        try:
+            with smtplib.SMTP_SSL("smtp.gmail.com",465,timeout=20) as s:
+                s.login(SMTP_USER,SMTP_PASS); s.send_message(m)
+        except Exception:
+            with smtplib.SMTP("smtp.gmail.com",587,timeout=20) as s:
+                s.starttls(); s.login(SMTP_USER,SMTP_PASS); s.send_message(m)
         return True
-    except Exception: return False
+    except Exception as e:
+        globals()['LAST_EMAIL_ERROR']=type(e).__name__+': '+str(e)[:250]; return False
 MEMBERS={}  # email -> {code, expiry, quota}
 def notify(text):
     if not TG_TOKEN or not TG_CHAT: return
