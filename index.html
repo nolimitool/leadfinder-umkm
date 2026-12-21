@@ -2,49 +2,55 @@
 <title>LeadFinder UMKM — Cari Pelanggan Bisnis dalam Detik</title>
 <meta name=description content="Temukan bisnis Indonesia lengkap dengan email dan WhatsApp. 1.000 pencarian, 20 lead per pencarian, Rp49.000/bulan.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f8fafc;color:#0f172a}
-header{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:5}
-.nav{max-width:980px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:20px}.logo span{color:#2563eb}
-.nav a{background:#2563eb;color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font-weight:700}
-main{max-width:980px;margin:auto;padding:48px 20px 80px}
-h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
-h1 span{color:#2563eb}.sub{color:#475569;font-size:18px;max-width:640px;margin:0 0 28px}
-.search{display:flex;gap:10px;background:#fff;padding:8px;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 12px 32px rgba(15,23,42,.08)}
-.search input{flex:1;border:0;outline:0;font-size:17px;padding:12px 14px;min-width:0}
-.search button{background:#2563eb;color:#fff;border:0;border-radius:12px;padding:0 28px;font-size:16px;font-weight:700;cursor:pointer}
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f6f7fb;color:#0b1220}
+header{background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid #e8eaf2;position:sticky;top:0;z-index:5}
+.nav{max-width:1080px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em}.logo span{color:#4f46e5}
+.nav a{background:#4f46e5;color:#fff;text-decoration:none;padding:11px 20px;border-radius:12px;font-weight:700;box-shadow:0 8px 20px rgba(79,70,229,.25)}
+.hero{background:radial-gradient(900px 420px at 50% -120px,rgba(79,70,229,.18),transparent),linear-gradient(180deg,#eef2ff,#f6f7fb);padding:72px 24px 56px;text-align:center}
+.hero .inner{max-width:820px;margin:auto}
+.badge{display:inline-block;background:#fff;border:1px solid #e0e7ff;color:#4338ca;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;margin-bottom:22px}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.04;margin:0 0 18px;letter-spacing:-.03em}
+h1 span{background:linear-gradient(90deg,#4f46e5,#9333ea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#52607a;font-size:19px;max-width:620px;margin:0 auto 34px;line-height:1.6}
+.search{display:flex;gap:8px;background:#fff;padding:8px;border-radius:18px;box-shadow:0 24px 60px rgba(11,18,32,.14);text-align:left}
+.search input{flex:1;border:0;outline:0;font-size:17px;padding:14px 16px;min-width:0;font-family:inherit}
+.search button{background:linear-gradient(90deg,#4f46e5,#7c3aed);color:#fff;border:0;border-radius:13px;padding:0 32px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
 .search button:disabled{opacity:.6}
-.examples{color:#64748b;font-size:14px;margin:14px 2px}.examples a{color:#2563eb;cursor:pointer;text-decoration:none;font-weight:600}
-details{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 18px;margin:18px 0}
-summary{cursor:pointer;font-weight:700}details p{color:#64748b;font-size:14px}
-.member{display:flex;gap:10px;flex-wrap:wrap}.member input{flex:1;min-width:200px;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;font-size:15px}
-.tools{display:none;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
-.tools button,.tools a{background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;color:#0f172a;text-decoration:none;font-size:14px}
-.tools button:hover{background:#2563eb;color:#fff;border-color:#2563eb}
-#hist{margin:10px 0}.histchip{display:inline-block;background:#e2e8f0;color:#334155;border-radius:999px;padding:5px 12px;margin:3px;cursor:pointer;font-size:13px}
-.count{color:#64748b;margin:18px 2px 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px}
-.card b{font-size:16px}.card .web{color:#2563eb;font-size:13px;word-break:break-all;text-decoration:none;display:block;margin:4px 0 10px}
-.card small{color:#64748b;display:block;margin-top:10px;line-height:1.45}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.actions a{text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:10px}
-.wa{background:#16a34a;color:#fff}.mail{background:#e0e7ff;color:#1d4ed8}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:56px 0}
-.feat{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px}.feat b{font-size:28px;color:#2563eb;display:block}.feat span{color:#475569}
-.price{background:#0f172a;color:#fff;border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
-@media(max-width:720px){.price{grid-template-columns:1fr}.search{flex-direction:column}.search button{padding:14px}}
-.price h2{margin:0 0 8px;font-size:30px}.amount{font-size:44px;font-weight:800}.amount small{font-size:16px;color:#94a3b8}
-.price ul{color:#cbd5e1;line-height:1.9;padding-left:20px}
-.paybox{background:#fff;color:#0f172a;border-radius:18px;padding:24px}
-.paybox input{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:13px 14px;margin-bottom:10px;font-size:15px}
-.bigbtn{display:block;text-align:center;background:#16a34a;color:#fff;text-decoration:none;font-weight:800;padding:15px;border-radius:12px}
-#qrisbox{display:none;margin-top:16px;text-align:center}#qrisbox img{width:100%;max-width:300px;border-radius:12px}
-.msg{font-size:14px;color:#475569;min-height:20px}
-footer{color:#94a3b8;text-align:center;padding:28px;font-size:14px}
+.examples{color:#7a8699;font-size:14px;margin:16px 2px}.examples a{color:#4f46e5;cursor:pointer;font-weight:700;text-decoration:none}
+main{max-width:1080px;margin:auto;padding:8px 24px 90px}
+details{background:#fff;border:1px solid #e8eaf2;border-radius:16px;padding:16px 20px;margin:18px 0}
+summary{cursor:pointer;font-weight:800}details p{color:#64748b;font-size:14px}
+.member{display:flex;gap:10px;flex-wrap:wrap}.member input{flex:1;min-width:200px;border:1px solid #d7dce8;border-radius:12px;padding:13px 15px;font-size:15px;font-family:inherit}
+.tools{display:none;gap:8px;flex-wrap:wrap;margin:24px 0 6px}
+.tools button,.tools a{background:#fff;border:1px solid #d7dce8;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;color:#0b1220;text-decoration:none;font-size:14px;font-family:inherit}
+.tools button:hover{background:#4f46e5;color:#fff;border-color:#4f46e5}
+#hist{margin:10px 0}.histchip{display:inline-block;background:#e8eaf2;color:#334155;border-radius:999px;padding:6px 13px;margin:3px;cursor:pointer;font-size:13px}
+.count{color:#64748b;margin:20px 2px 12px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e8eaf2;border-radius:18px;padding:20px;transition:.18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(11,18,32,.10)}
+.card b{font-size:17px}.card .web{color:#4f46e5;font-size:13px;word-break:break-all;text-decoration:none;display:block;margin:5px 0 12px}
+.card small{color:#64748b;display:block;margin-top:12px;line-height:1.55}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions a{text-decoration:none;font-weight:800;font-size:14px;padding:10px 16px;border-radius:11px}
+.wa{background:#16a34a;color:#fff}.mail{background:#eef2ff;color:#4338ca}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:64px 0}
+.feat{background:#fff;border:1px solid #e8eaf2;border-radius:18px;padding:26px}.feat b{font-size:34px;color:#4f46e5;display:block;letter-spacing:-.02em}.feat span{color:#52607a}
+.price{background:linear-gradient(135deg,#111827,#1e1b4b);color:#fff;border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:36px;box-shadow:0 30px 70px rgba(17,24,39,.3)}
+@media(max-width:760px){.price{grid-template-columns:1fr;padding:28px}.search{flex-direction:column}.search button{padding:15px}.hero{padding:48px 20px 40px}}
+.price h2{margin:0 0 10px;font-size:32px}.amount{font-size:50px;font-weight:800;letter-spacing:-.02em}.amount small{font-size:16px;color:#a5b4fc}
+.price ul{color:#c7d2fe;line-height:2;padding-left:20px;font-size:16px}
+.paybox{background:#fff;color:#0b1220;border-radius:20px;padding:26px}
+.paybox input{width:100%;border:1px solid #d7dce8;border-radius:12px;padding:14px 15px;margin-bottom:10px;font-size:15px;font-family:inherit}
+.bigbtn{display:block;text-align:center;background:#16a34a;color:#fff;text-decoration:none;font-weight:800;padding:16px;border-radius:13px}
+#qrisbox{display:none;margin-top:16px;text-align:center}#qrisbox img{width:100%;max-width:300px;border-radius:14px}
+.msg{font-size:14px;color:#52607a;min-height:20px}
+footer{color:#94a3b8;text-align:center;padding:30px;font-size:14px}
 </style></head><body>
 <header><div class=nav><div class=logo>Lead<span>Finder</span> UMKM</div><a href=#harga>Berlangganan</a></div></header>
-<main>
+<section class=hero><div class=inner><div class=badge>🇮🇩 Database bisnis Indonesia · data langsung dari web</div>
 <h1>Cari pelanggan bisnis,<br><span>langsung dapat kontaknya.</span></h1>
 <p class=sub>Ketik kategori dan kota. LeadFinder menemukan bisnisnya, lalu mengambil email dan WhatsApp mereka. Kamu tinggal chat dan tawarkan.</p>
 <form class=search onsubmit="go(event)"><input id=q placeholder="Contoh: klinik gigi Jakarta" required><button id=btn>Cari Lead</button></form>
@@ -59,7 +65,8 @@ footer{color:#94a3b8;text-align:center;padding:28px;font-size:14px}
 <details style="border:0;padding:8px 0;margin:8px 0"><summary style="font-size:14px;color:#64748b">Punya kode akses dari email?</summary>
 <p>Isi email dan kode dari email aktivasi kamu. Tersimpan di browser ini, cukup sekali. Tanpa kode, hasil hanya pratinjau 3 bisnis tanpa kontak.</p>
 <div class=member><input id=mememail type=email placeholder="Email member"><input id=memcode placeholder="Kode akses" style="text-transform:uppercase"></div></details></details>
-<div id=hist></div>
+</div></section>
+<main><div id=hist></div>
 <div class=tools id=tools><button onclick="filterRes('all')">Semua</button><button onclick="filterRes('wa')">Ada WhatsApp</button><button onclick="filterRes('email')">Ada Email</button><button onclick="copyWA()">Salin nomor WA</button><a id=csv href=#>Download CSV</a></div>
 <div id=o></div>
 <section class=features>
