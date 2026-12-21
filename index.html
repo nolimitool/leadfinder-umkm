@@ -180,7 +180,7 @@ renderHist();
 (function(){let p=location.pathname.replace('/','')||'home';document.body.dataset.route=p;
 document.querySelectorAll('[data-page]').forEach(el=>{el.style.display=el.dataset.page.split(' ').includes(p)?'':'none'});
 let mb=document.getElementById('memberbox');
-if(['login','register','setting'].includes(p)){mb.style.display='block';mb.open=true;document.querySelector('.hero').style.display='none'}
+if(['login','register','setting'].includes(p)){document.querySelector('main').prepend(mb);mb.style.display='block';mb.open=true;document.querySelector('.hero').style.display='none'}
 })();
 (function(){let p=location.pathname;
 if(p==='/pricing')document.getElementById('harga').scrollIntoView();
