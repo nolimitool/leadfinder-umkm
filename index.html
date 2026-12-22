@@ -329,8 +329,8 @@ async function auth(path){let m=document.getElementById('accmsg');m.textContent=
 try{let r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:accemail.value.trim(),password:accpw.value})});let d=await r.json();
 if(!d.ok){m.textContent=d.error||'Gagal.';return}
 localStorage.setItem('lf_email',d.email);mememail.value=d.email;document.getElementById('payemail').value=d.email;
-if(d.active){localStorage.setItem('lf_code',d.code);memcode.value=d.code;memberUI();m.textContent='Login berhasil, member aktif. Sisa kuota '+d.quota+'.'}
-else m.innerHTML='Akun siap. <a href=/pricing>Bayar QRIS di halaman Pricing</a> dengan email yang sama, setelah aktivasi kamu otomatis jadi member.'}
+if(d.active){localStorage.setItem('lf_code',d.code);memcode.value=d.code;memberUI();m.textContent='Login berhasil, member aktif. Sisa kuota '+d.quota+'. Mengalihkan ke beranda…';setTimeout(()=>location.href='/home',600)}
+else{m.innerHTML='Akun siap, mengalihkan ke beranda…';setTimeout(()=>location.href='/home',600)}// <a href=/pricing>Bayar QRIS di halaman Pricing</a> dengan email yang sama, setelah aktivasi kamu otomatis jadi member.'}
 catch(e){m.textContent='Gagal, coba lagi.'}}
 const accemail=document.getElementById('accemail'),accpw=document.getElementById('accpw');
 function toggleLogin(e){e.preventDefault();let b=document.getElementById('memberbox');b.style.display=b.style.display==='none'?'block':'none';b.open=true;b.scrollIntoView({behavior:'smooth'})}
