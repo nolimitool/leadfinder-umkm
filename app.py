@@ -73,6 +73,16 @@ CACHE_TTL=86400
 def ctx(path,payload):
     req=urllib.request.Request("https://api.context.dev/v1"+path,data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+KEY})
     with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+def normalize_wa(raw,international=False):
+    raw=raw.strip(); digits=re.sub(r"\D","",raw)
+    if digits.startswith("00"): digits=digits[2:]; international=True
+    if raw.startswith("+") or international:
+        pass  # already carries a country code
+    elif digits.startswith("08"):
+        digits="62"+digits[1:]  # Indonesian mobile in local format
+    elif digits.startswith("0"):
+        return ""  # local format, country unknown: a guessed code dials a stranger
+    return digits if 8<=len(digits)<=15 and not digits.startswith("0") else ""
 def leads(q):
     q=q.strip()[:120]
     hit=CACHE.get(q.lower())
@@ -85,10 +95,8 @@ def leads(q):
             md=ctx("/web/scrape",{"url":r["url"],"formats":{"markdown":True}})
             text=json.dumps(md)
             m=re.search(r"[\w.+-]+@[\w-]+\.[\w.]+",text); item["email"]=m.group(0) if m else ""
-            w=re.search(r"(?:wa\.me/|whatsapp[^0-9]{0,20})(\+?[0-9][0-9 \-]{7,16}[0-9])",text,re.I)
-            if w:
-                num=w.group(1).lstrip("+")
-                item["whatsapp"]="62"+num[1:] if num.startswith("0") else num
+            w=re.search(r"(wa\.me/|whatsapp[^0-9+]{0,20})(\+?[0-9][0-9 \-]{7,16}[0-9])",text,re.I)
+            if w: item["whatsapp"]=normalize_wa(w.group(2),international=w.group(1).lower().startswith("wa.me"))
         except Exception: pass
         out.append(item)
     CACHE[q.lower()]=(time.time(),out)

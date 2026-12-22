@@ -102,6 +102,74 @@ footer a{color:#5f6368;text-decoration:none;margin:0 10px;font-weight:600}
  .warmpanel{padding:26px 20px;border-radius:22px}
  body[data-route=login] #memberbox,body[data-route=register] #memberbox,body[data-route=setting] #memberbox{padding:30px 22px;margin:28px 0}
 }
+
+/* --- v3 2026-12-22: referensi Mekari/majoo/D7 — identitas hijau lokal, hero gelap, bukti di layar pertama --- */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+body{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:#fffdf7;color:#0b2e2a}
+header{background:rgba(255,253,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e7e2d4}
+.logo{font-weight:800;letter-spacing:-.02em}.logo span{color:#0a7a5c}
+.logo::before{content:'◎';display:inline-grid;place-items:center;width:34px;height:34px;margin-right:9px;border-radius:11px;background:#0b2e2a;color:#bef264;font-size:20px;vertical-align:-9px}
+.nav a{color:#33524c}.nav a:hover{background:#ecfccb}.nav a.active{background:#0b2e2a;color:#fff}
+.nav a[href="/register"]{background:#0a7a5c;color:#fff;box-shadow:0 6px 18px rgba(10,122,92,.28)}
+.nav a[href="/login"]{border-color:#cbd5c9;color:#0b2e2a;background:#fff}
+.homehero{background:radial-gradient(800px 420px at 90% -20%,rgba(190,242,100,.35),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(255,122,26,.22),transparent 55%),linear-gradient(135deg,#06231f,#0b3d34 58%,#0a5c46);color:#fff;padding:76px 24px 84px;position:relative;overflow:hidden}
+.homehero::after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1px);background-size:26px 26px;opacity:.35;pointer-events:none}
+.homehero .wrap{position:relative;z-index:1}
+.homehero .badge{background:#bef264;color:#123b12}
+.homehero h1{color:#fff;font-weight:800}.homehero h1 span{color:#bef264}
+.homehero .sub{color:#d7e8e2;font-size:19px}
+.ctamain{background:#bef264;color:#0b2e2a;box-shadow:0 12px 30px rgba(0,0,0,.28);font-size:17px}
+.ctamain:hover{background:#d9f99d}.ctaghost{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.trustline{color:#cfe5dc;font-weight:600}
+.herochips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.herochips a{color:#eafff3;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(255,255,255,.07)}
+.herochips a:hover{background:rgba(190,242,100,.2)}
+.mock{color:#0b2e2a;border:0;border-radius:26px;box-shadow:0 34px 80px rgba(0,0,0,.4);transform:rotate(-1.2deg)}
+.mock .mocksearch{border-color:#d8e2d5;background:#f7fbf3;font-weight:600}
+.mock .mocksearch b{background:#0a7a5c}
+.mock .lead{border-color:#e3ead9;background:#fff}.mock .lead:hover{border-color:#a3d97e}
+.pillwa{background:#16a34a!important}
+.proofstrip{background:#bef264;color:#0b2e2a;overflow:hidden;padding:14px 0;font-weight:800;letter-spacing:.01em}
+.proofstrip div{max-width:1120px;margin:auto;padding:0 24px;display:flex;gap:34px;flex-wrap:wrap;justify-content:space-between}
+main{padding-top:26px}
+.warmpanel{background:#fff;border:1px solid #e7e2d4;box-shadow:0 18px 44px rgba(11,46,42,.07)}
+.feat{background:#f7fbf3;border:1px solid #e3ead9;border-radius:20px}
+.feat b{color:#0a7a5c}
+.usecard{border:1px solid #e7e2d4;border-radius:22px;transition:transform .18s,box-shadow .18s}
+.usecard:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(11,46,42,.12)}
+.usecard .ic{width:52px;height:52px;display:grid;place-items:center;background:#ecfccb;border-radius:16px}
+.vsgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 64px}
+.vscard{border-radius:24px;padding:30px}
+.vscard.old{background:#f3f0e8;color:#6b6252;border:1px dashed #cfc7b4}
+.vscard.new{background:#0b2e2a;color:#eafff3;box-shadow:0 22px 50px rgba(11,46,42,.25)}
+.vscard h3{margin:0 0 16px;font-size:21px}.vscard ul{margin:0;padding-left:20px;line-height:2}
+.vscard.new li::marker{color:#bef264}
+.hero{background:radial-gradient(700px 360px at 80% -10%,#ecfccb,transparent 60%),#fffdf7}
+.badge{background:#ecfccb;color:#166534}
+h1 span{color:#0a7a5c}
+.search{border-color:#d8e2d5;box-shadow:0 16px 40px rgba(11,46,42,.13)}
+.search button{background:#0a7a5c}.examples a{color:#0a7a5c;border-color:#d8e2d5;background:#fff}
+.card{border-color:#e3ead9;border-radius:20px}.card:hover{box-shadow:0 16px 36px rgba(11,46,42,.13)}
+.plancard{background:#fff;border-color:#e3ead9;border-radius:24px;line-height:1.75}
+.plancard .cta a,.plancard .cta button{background:#0a7a5c}
+.plancard .cta .ghost{background:#fff;color:#0a7a5c}
+.plancard[data-plan=plus]{background:#0b2e2a;color:#eafff3;border-color:#0b2e2a!important;box-shadow:0 26px 56px rgba(11,46,42,.3);transform:translateY(-8px)}
+.plancard[data-plan=plus] b,.plancard[data-plan=plus] span,.plancard[data-plan=plus] p{color:#eafff3!important}
+.plancard[data-plan=plus] .cta button{background:#bef264;color:#0b2e2a}
+.price{background:#0b2e2a;color:#fff;border:0;border-radius:28px}
+.price p{color:#cfe5dc!important}.paybox{border:0;border-radius:22px}
+.bigbtn{background:#16a34a}
+details{border-color:#e7e2d4;border-radius:18px}
+footer{background:#06231f;color:#a9c6bb;border:0;margin-top:40px}
+footer p:first-child{color:#fff!important}footer a{color:#d7e8e2}
+.mobilecta{display:none}
+@media(max-width:860px){
+ .homehero{padding:44px 20px 52px}.plancard[data-plan=plus]{transform:none}
+ .vsgrid{grid-template-columns:1fr}
+ .proofstrip div{gap:10px 18px;justify-content:flex-start;font-size:14px}
+ .mobilecta{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;background:#0a7a5c;color:#fff;text-align:center;text-decoration:none;font-weight:800;padding:16px;border-radius:999px;box-shadow:0 16px 36px rgba(11,46,42,.35)}
+ body{padding-bottom:76px}
+}
 </style></head><body>
 <header><div class=nav><a href=/home class=logo style="text-decoration:none;color:#202124">LeadFinder <span>UMKM</span></a><button id=burger onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu" style="background:none;border:0;font-size:26px;cursor:pointer;color:#202124;padding:6px 10px;margin-left:auto">☰</button><nav id=menu>
 <a href=/home>Home</a>
@@ -123,6 +191,7 @@ footer a{color:#5f6368;text-decoration:none;margin:0 10px;font-weight:600}
 <p class=sub>Ketik kategori dan kota. LeadFinder menemukan bisnisnya, lalu mengambil email dan WhatsApp mereka. Kamu tinggal chat dan tawarkan.</p>
 <p class=ctarow><a class=ctamain href=/search>Mulai Cari Lead</a><a class=ctaghost href=/pricing>Lihat Harga →</a></p>
 <p class=trustline>✓ Gratis 3 pencarian/hari &nbsp;·&nbsp; ✓ Tanpa kartu kredit &nbsp;·&nbsp; ✓ Bayar QRIS mulai Rp7.000</p>
+<div class=herochips><a href=/search>🦷 Klinik gigi Jakarta</a><a href=/search>💇 Salon Bandung</a><a href=/search>🔧 Bengkel Surabaya</a><a href=/search>☕ Kafe Yogyakarta</a></div>
 </div>
 <div class=mock aria-label="Contoh hasil pencarian LeadFinder">
 <div class=bar><i></i><i></i><i></i></div>
@@ -133,6 +202,7 @@ footer a{color:#5f6368;text-decoration:none;margin:0 10px;font-weight:600}
 <div class=quota><span>20 bisnis ditemukan</span><span>Kuota bulan ini: <b>tersisa 287</b></span></div>
 </div>
 </div></section>
+<section data-page="home" class=proofstrip><div><span>20 lead per pencarian</span><span>Email + WhatsApp</span><span>Semua kota di Indonesia</span><span>Mulai Rp7.000/bulan</span></div></section>
 <main><details id=memberbox style="display:none"><summary>Login / Daftar akun</summary>
 <p>Daftar sekali dengan email dan password, lalu login di HP mana pun. Setelah bayar dan aktivasi, akunmu otomatis jadi member.</p>
 <div class=member><input id=accemail type=email placeholder="Email"><input id=accpw type=password placeholder="Password (min. 6 karakter)"></div>
@@ -153,6 +223,12 @@ footer a{color:#5f6368;text-decoration:none;margin:0 10px;font-weight:600}
 <div class=feat><b>3</b><span><strong>Chat langsung</strong><br>Klik tombol WhatsApp, pesan pembuka sudah siap.</span></div>
 </div></section>
 
+<section data-page="home"><h2 style="font-size:30px;letter-spacing:-.02em;margin:8px 0 6px">Cara lama vs LeadFinder</h2>
+<p style="color:#5f6f68;margin:0">Dulu cari pelanggan B2B itu kerjaan berjam-jam. Sekarang satu pencarian.</p>
+<div class=vsgrid>
+<div class="vscard old"><h3>😩 Cara lama</h3><ul><li>Googling satu-satu, buka website tiap bisnis</li><li>Catat nomor manual di spreadsheet</li><li>Nomor sering tidak ada / sudah mati</li><li>Sehari cuma dapat belasan kontak</li></ul></div>
+<div class="vscard new"><h3>⚡ Pakai LeadFinder</h3><ul><li>Ketik kategori + kota, hasil langsung keluar</li><li>Email dan WhatsApp sudah terkumpul</li><li>Klik Chat WhatsApp, pesan pembuka siap</li><li>20 lead lengkap per pencarian</li></ul></div>
+</div></section>
 <section data-page="home" style="margin:0 0 8px"><h2 style="font-size:30px;letter-spacing:-.02em;margin:0 0 6px">Buat siapa?</h2>
 <p style="color:#5f6368;margin:0 0 20px">Kalau pelangganmu adalah bisnis lain, LeadFinder menghemat jam-jam googling manual.</p>
 <div class=usegrid>
@@ -207,7 +283,7 @@ pickPlan('plus');
 <details><summary>Apa beda Free dan berbayar?</summary><p>Free cuma pratinjau 3 bisnis tanpa kontak, 3 pencarian per hari. Plan berbayar membuka email dan WhatsApp, kuota jauh lebih besar, Plus dan Pro dapat export CSV.</p></details>
 <details><summary>Bisa berhenti kapan saja?</summary><p>Bisa. Plan berlaku 30 hari, tidak ada perpanjangan otomatis yang memotong saldo.</p></details>
 </section>
-</main><footer><p style="font-weight:700;color:#202124;font-size:17px;margin:0 0 10px">LeadFinder <span style="color:#1a73e8">UMKM</span></p><p><a href=/home>Home</a><a href=/search>Search</a><a href=/pricing>Pricing</a><a href=/login>Login</a><a href=/register>Register</a></p><p>Temukan pelanggan, bukan sekadar daftar bisnis.</p></footer>
+</main><footer><p style="font-weight:700;color:#202124;font-size:17px;margin:0 0 10px">LeadFinder <span style="color:#1a73e8">UMKM</span></p><p><a href=/home>Home</a><a href=/search>Search</a><a href=/pricing>Pricing</a><a href=/login>Login</a><a href=/register>Register</a></p><p>Temukan pelanggan, bukan sekadar daftar bisnis.</p></footer><a data-page="home" class=mobilecta href=/search>Mulai Gratis — 3 pencarian/hari</a>
 <script>
 const q=document.getElementById('q'),o=document.getElementById('o'),btn=document.getElementById('btn'),csv=document.getElementById('csv');
 const mememail=document.getElementById('mememail'),memcode=document.getElementById('memcode');
@@ -223,7 +299,7 @@ memberUI();
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ex(a){q.value=a.textContent;go(new Event('submit'))}
 function renderHist(){let h=JSON.parse(localStorage.getItem('lf_hist')||'[]');document.getElementById('hist').innerHTML=h.length?'<small style="color:#94a3b8">Terakhir:</small> '+h.map(x=>`<span class=histchip onclick="q.value='${x.replace(/'/g,'')}';go(new Event('submit'))">${esc(x)}</span>`).join(''):''}
-function renderRows(d){o.innerHTML='<p class=count>'+d.length+' bisnis ditemukan untuk “'+esc(q.value)+'”</p><div class=grid>'+d.map(x=>`<div class=card><b>${esc(x.nama)}</b><a class=web href="${esc(x.website)}" target=_blank rel=noopener>${esc(x.website)}</a><div class=actions>${x.whatsapp?`<a class=wa href="https://wa.me/${esc(String(x.whatsapp).replace(/^0/,'62').replace(/\D/g,''))}?text=${encodeURIComponent('Halo, saya menemukan bisnis Anda lewat LeadFinder. Saya ingin menawarkan kerja sama.')}" target=_blank rel=noopener>Chat WhatsApp</a>`:''}${x.email?`<a class=mail href="mailto:${esc(x.email)}">Email</a>`:''}</div><small>${esc(x.deskripsi)}</small></div>`).join('')+'</div>'}
+function renderRows(d){o.innerHTML='<p class=count>'+d.length+' bisnis ditemukan untuk “'+esc(q.value)+'”</p><div class=grid>'+d.map(x=>`<div class=card><b>${esc(x.nama)}</b><a class=web href="${esc(x.website)}" target=_blank rel=noopener>${esc(x.website)}</a><div class=actions>${x.whatsapp?`<a class=wa href="https://wa.me/${esc(String(x.whatsapp).replace(/\D/g,''))}?text=${encodeURIComponent('Halo, saya menemukan bisnis Anda lewat LeadFinder. Saya ingin menawarkan kerja sama.')}" target=_blank rel=noopener>Chat WhatsApp</a>`:''}${x.email?`<a class=mail href="mailto:${esc(x.email)}">Email</a>`:''}</div><small>${esc(x.deskripsi)}</small></div>`).join('')+'</div>'}
 function filterRes(t){let d=window._rows||[];renderRows(t==='wa'?d.filter(x=>x.whatsapp):t==='email'?d.filter(x=>x.email):d)}
 function copyWA(){let n=(window._rows||[]).filter(x=>x.whatsapp).map(x=>x.whatsapp);navigator.clipboard.writeText(n.join('\n'));alert(n.length+' nomor WhatsApp tersalin')}
 async function go(e){e.preventDefault();btn.textContent='Mencari…';btn.disabled=true;o.innerHTML='<p class=count>Mengambil data bisnis dan kontaknya…</p>';
