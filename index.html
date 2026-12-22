@@ -51,12 +51,15 @@ summary{cursor:pointer;font-weight:700;font-size:18px}details p{color:#5f6368;fo
 footer{color:#80868b;text-align:center;padding:30px;font-size:14px;border-top:1px solid #e8eaed}
 body[data-route=login] #memberbox,body[data-route=register] #memberbox,body[data-route=setting] #memberbox{display:block!important;max-width:520px;margin:48px auto}
 @media(max-width:760px){.price{grid-template-columns:1fr;padding:24px}.search{flex-direction:column;border-radius:20px}.search button{padding:14px}.hero{padding:44px 20px 36px}.nav{padding:10px 14px 8px;flex-wrap:wrap;gap:4px 8px}.logo{font-size:17px;white-space:nowrap;margin-right:auto}.nav nav{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.nav nav a{white-space:nowrap;padding:8px 11px;font-size:14px}.nav a[href="/login"],.nav a[href="/register"]{order:2}main{padding:8px 16px 60px}h1{font-size:34px}}
+#menu{display:none;position:absolute;top:60px;right:16px;background:#fff;border:1px solid #dadce0;border-radius:16px;box-shadow:0 8px 28px rgba(60,64,67,.2);padding:10px;flex-direction:column;min-width:200px;z-index:20}
+#menu.open{display:flex}#menu a{display:block;padding:12px 16px}
+header{position:sticky}
 </style></head><body>
-<header><div class=nav><div class=logo>LeadFinder <span>UMKM</span></div><nav>
+<header><div class=nav><div class=logo>LeadFinder <span>UMKM</span></div><button id=burger onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu" style="background:none;border:0;font-size:26px;cursor:pointer;color:#202124;padding:6px 10px;margin-left:auto">☰</button><nav id=menu>
 <a href=/home>Home</a>
 <a href=/search>Search</a>
 <a href=/pricing>Pricing</a>
-<a href=/setting>Setting</a></nav>
+<a href=/setting id=menusetting style="display:none">Setting</a></nav>
 <a href=/login>Login</a>
 <a href=/register>Register</a></div></header>
 <section class=hero data-page="search"><div class=inner><div class=badge>🇮🇩 Database bisnis Indonesia · data langsung dari web</div>
@@ -163,7 +166,8 @@ localStorage.setItem('lf_email',mememail.value);localStorage.setItem('lf_code',m
 try{let r=await fetch('/api?q='+encodeURIComponent(q.value),{headers:{'X-Member-Email':mememail.value.trim(),'X-Member-Code':memcode.value.trim()}});let d=await r.json();
 if(!Array.isArray(d)){o.innerHTML='<div class=card><b>Belum bisa jalan.</b><small>'+esc(d.error||'Coba lagi sebentar.')+'</small></div>'}
 else{window._rows=d;document.getElementById('tools').style.display='flex';csv.href='/csv?q='+encodeURIComponent(q.value);
-let h=JSON.parse(localStorage.getItem('lf_hist')||'[]');h=[q.value,...h.filter(x=>x!==q.value)].slice(0,8);localStorage.setItem('lf_hist',JSON.stringify(h));renderHist();renderRows(d);
+let h=JSON.parse(localStorage.getItem('lf_hist')||'[]');h=[q.value,...h.filter(x=>x!==q.value)].slice(0,8);localStorage.setItem('lf_hist',JSON.stringify(h));renderHist();
+if(localStorage.getItem('lf_email'))document.getElementById('menusetting').style.display='block';renderRows(d);
 o.scrollIntoView({behavior:'smooth'})}}
 catch(err){o.innerHTML='<div class=card><b>Gagal memuat.</b><small>Coba lagi sebentar.</small></div>'}
 btn.textContent='Cari Lead';btn.disabled=false}
@@ -188,6 +192,7 @@ catch(e){m.textContent='Gagal, coba lagi.'}}
 const accemail=document.getElementById('accemail'),accpw=document.getElementById('accpw');
 function toggleLogin(e){e.preventDefault();let b=document.getElementById('memberbox');b.style.display=b.style.display==='none'?'block':'none';b.open=true;b.scrollIntoView({behavior:'smooth'})}
 renderHist();
+if(localStorage.getItem('lf_email'))document.getElementById('menusetting').style.display='block';
 (function(){let p=location.pathname.replace('/','')||'home';document.body.dataset.route=p;
 document.querySelectorAll('[data-page]').forEach(el=>{el.style.display=el.dataset.page.split(' ').includes(p)?'':'none'});
 let mb=document.getElementById('memberbox');
