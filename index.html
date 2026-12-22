@@ -39,7 +39,7 @@ summary{cursor:pointer;font-weight:800}details p{color:#64748b;font-size:14px}
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:64px 0}
 .feat{background:#fff;border:1px solid #e8eaf2;border-radius:18px;padding:26px}.feat b{font-size:34px;color:#4f46e5;display:block;letter-spacing:-.02em}.feat span{color:#52607a}
 .price{background:linear-gradient(135deg,#111827,#1e1b4b);color:#fff;border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:36px;box-shadow:0 30px 70px rgba(17,24,39,.3)}
-@media(max-width:760px){.price{grid-template-columns:1fr;padding:28px}.search{flex-direction:column}.search button{padding:15px}.hero{padding:48px 20px 40px}.nav{padding:12px 16px;flex-direction:column;gap:10px}.nav nav{justify-content:center;gap:12px!important}.plancard{min-height:0!important}main{padding:8px 16px 60px}}
+@media(max-width:760px){.price{grid-template-columns:1fr;padding:28px}.search{flex-direction:column}.search button{padding:15px}.hero{padding:48px 20px 40px}.nav{padding:10px 14px;flex-direction:row;gap:8px}.logo{font-size:17px;white-space:nowrap}.nav nav{flex-wrap:nowrap!important;overflow-x:auto;gap:10px!important;scrollbar-width:none}.nav nav a{white-space:nowrap;padding:8px 10px!important;font-size:14px}.plancard{min-height:0!important}main{padding:8px 16px 60px}}
 .price h2{margin:0 0 10px;font-size:32px}.amount{font-size:50px;font-weight:800;letter-spacing:-.02em}.amount small{font-size:16px;color:#a5b4fc}
 .price ul{color:#c7d2fe;line-height:2;padding-left:20px;font-size:16px}
 .paybox{background:#fff;color:#0b1220;border-radius:20px;padding:26px}
@@ -184,7 +184,7 @@ let mb=document.getElementById('memberbox');
 if(['login','register','setting'].includes(p)){document.querySelector('main').prepend(mb);mb.style.display='block';mb.open=true;document.querySelector('.hero').style.display='none';let t={login:'Login akun',register:'Daftar akun gratis',setting:'Setting akun'}[p];mb.querySelector('summary').textContent=t;if(p==='setting')mb.querySelector('p').textContent='Login untuk melihat status member dan sisa kuota. Ganti akun lewat tombol Ganti akun setelah login.'}
 })();
 (function(){let p=location.pathname;
-if(p==='/pricing')document.getElementById('harga').scrollIntoView();
+
 if(p==='/search')document.getElementById('q').focus();
 if(p==='/login'||p==='/register'||p==='/setting'){let b=document.getElementById('memberbox');b.style.display='block';b.open=true;b.scrollIntoView()}
 })();
