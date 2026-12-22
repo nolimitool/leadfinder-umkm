@@ -150,7 +150,25 @@ class H(BaseHTTPRequestHandler):
             s=io.StringIO(); w=csv.DictWriter(s,fieldnames=["nama","website","email","whatsapp","deskripsi"]); w.writeheader(); w.writerows(rows)
             return self.send(200,s.getvalue(),"text/csv")
         if u.path in ("/","/home","/search","/pricing","/login","/register","/setting"):
+            route=u.path.strip("/") or "home"
+            titles={"home":"LeadFinder UMKM — Cari Pelanggan Bisnis dalam Detik","search":"Search — LeadFinder UMKM","pricing":"Pricing — LeadFinder UMKM","login":"Login — LeadFinder UMKM","register":"Register — LeadFinder UMKM","setting":"Setting — LeadFinder UMKM"}
             html=open(os.path.join(os.path.dirname(__file__),"index.html"),encoding="utf-8").read()
+            # Server-side route rendering: hide other pages in CSS before first paint,
+            # so a phone never sees every page stacked while JS loads.
+            css=f'[data-page]:not([data-page~="{route}"]){{display:none!important}}'
+            if route!="search":
+                css+="#hist,#tools,#o{display:none!important}"
+            if route=="login":
+                css+="#btnregister{display:none!important}"
+            if route in ("register","setting"):
+                css+="#btnlogin{display:none!important}"
+            import re as _re
+            html=_re.sub(r"<title>.*?</title>",f"<title>{titles[route]}</title>",html,count=1)
+            html=html.replace("</head>",f"<style>{css}</style></head>",1)
+            html=html.replace("<body>",f'<body data-route="{route}">',1)
+            heads={"login":"Login akun","register":"Daftar akun gratis","setting":"Setting akun"}
+            if route in heads:
+                html=html.replace("<summary>Login / Daftar akun</summary>",f"<summary>{heads[route]}</summary>",1)
             return self.send(200,html,"text/html")
         if u.path=="/admin":
             return self.send(200,ADMIN_PAGE,"text/html")
