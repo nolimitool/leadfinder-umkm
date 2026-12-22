@@ -160,7 +160,7 @@ class H(BaseHTTPRequestHandler):
                 css+="#hist,#tools,#o{display:none!important}"
             if route=="login":
                 css+="#btnregister{display:none!important}"
-            if route in ("register","setting"):
+            if route=="register":
                 css+="#btnlogin{display:none!important}"
             import re as _re
             html=_re.sub(r"<title>.*?</title>",f"<title>{titles[route]}</title>",html,count=1)

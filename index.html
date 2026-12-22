@@ -59,6 +59,49 @@ body[data-route=search] h1{font-size:32px}body[data-route=search] .hero{padding:
 #memberbox button{width:100%}
 .mock{background:#fff;border:1px solid #e8eaed;border-radius:20px;box-shadow:0 20px 50px rgba(60,64,67,.14);padding:22px;max-width:560px;margin:36px auto 0;text-align:left}
 .mock .bar{display:flex;gap:6px;margin-bottom:16px}.mock .bar i{width:11px;height:11px;border-radius:50%;background:#dadce0;display:block}
+
+/* --- redesign 2026-12-22: product-led hero, visible desktop nav, warm panels --- */
+#burger{display:none!important}
+#menu{display:flex!important;position:static;box-shadow:none;border:0;padding:0;flex-direction:row;min-width:0}
+.homehero{background:radial-gradient(900px 480px at 85% -10%,#dbeafe 0,transparent 60%),radial-gradient(700px 420px at 0% 0%,#ede9fe 0,transparent 55%),#fff;padding:64px 24px 56px}
+.homehero .wrap{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;text-align:left}
+.homehero h1{font-size:clamp(38px,5.2vw,58px)}
+.homehero .sub{margin:0 0 28px}
+.ctarow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ctamain{background:#1a73e8;color:#fff;text-decoration:none;padding:16px 34px;border-radius:999px;font-weight:700;display:inline-block;box-shadow:0 8px 24px rgba(26,115,232,.35)}
+.ctaghost{color:#1a73e8;font-weight:700;text-decoration:none;padding:16px 8px;display:inline-block}
+.trustline{color:#5f6368;font-size:14px;margin:18px 0 0}
+.mock{margin:0;max-width:none;transform:rotate(1deg)}
+.mock .mocksearch{display:flex;gap:8px;border:1px solid #dadce0;border-radius:999px;padding:6px 6px 6px 18px;align-items:center;color:#3c4043;font-size:15px;margin-bottom:14px}
+.mock .mocksearch b{background:#1a73e8;color:#fff;border-radius:999px;padding:9px 20px;margin-left:auto;font-size:14px}
+.mock .lead{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #e8eaed;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.mock .lead b{font-size:15px;display:block}
+.mock .lead small{color:#5f6368}
+.mock .pillwa{background:#188038;color:#fff;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.mock .quota{display:flex;justify-content:space-between;color:#5f6368;font-size:13px;border-top:1px solid #e8eaed;padding-top:12px}
+.mock .quota b{color:#188038}
+.warmpanel{background:#faf6ef;border:1px solid #efe6d8;border-radius:28px;padding:40px}
+.usegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.usecard{background:#fff;border:1px solid #e8eaed;border-radius:20px;padding:26px}
+.usecard .ic{font-size:28px;display:block;margin-bottom:12px}
+.usecard b{font-size:17px;display:block;margin-bottom:8px}
+.usecard span{color:#5f6368;line-height:1.6;font-size:15px}
+.plancard[data-plan=plus]{box-shadow:0 16px 40px rgba(26,115,232,.18)}
+body[data-route=login] #memberbox,body[data-route=register] #memberbox,body[data-route=setting] #memberbox{border-radius:24px;padding:40px 36px;box-shadow:0 20px 50px rgba(60,64,67,.14);border:1px solid #e8eaed}
+body[data-route=login] #memberbox summary,body[data-route=register] #memberbox summary,body[data-route=setting] #memberbox summary{font-size:28px;letter-spacing:-.02em;pointer-events:none}
+#memberbox .member{flex-direction:column}
+#memberbox .member input{padding:15px 16px;border-radius:12px}
+footer a{color:#5f6368;text-decoration:none;margin:0 10px;font-weight:600}
+@media(max-width:860px){
+ #burger{display:block!important}
+ #menu{display:none!important;position:absolute;top:60px;right:16px;background:#fff;border:1px solid #dadce0;border-radius:16px;box-shadow:0 8px 28px rgba(60,64,67,.2);padding:10px;flex-direction:column;min-width:200px}
+ #menu.open{display:flex!important}
+ .homehero{padding:40px 20px 44px}
+ .homehero .wrap{grid-template-columns:1fr;gap:36px}
+ .mock{transform:none;padding:18px}
+ .warmpanel{padding:26px 20px;border-radius:22px}
+ body[data-route=login] #memberbox,body[data-route=register] #memberbox,body[data-route=setting] #memberbox{padding:30px 22px;margin:28px 0}
+}
 </style></head><body>
 <header><div class=nav><a href=/home class=logo style="text-decoration:none;color:#202124">LeadFinder <span>UMKM</span></a><button id=burger onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu" style="background:none;border:0;font-size:26px;cursor:pointer;color:#202124;padding:6px 10px;margin-left:auto">☰</button><nav id=menu>
 <a href=/home>Home</a>
@@ -74,7 +117,22 @@ body[data-route=search] h1{font-size:32px}body[data-route=search] .hero{padding:
 <p class=examples>Coba: <a onclick="ex(this)">salon Bandung</a> · <a onclick="ex(this)">bengkel Surabaya</a> · <a onclick="ex(this)">kafe Yogyakarta</a> · <a onclick="ex(this)">distributor Semarang</a></p>
 <div id=memberstatus style="display:none;background:#dcfce7;border:1px solid #86efac;color:#166534;border-radius:12px;padding:12px 16px;margin:18px 0;font-weight:700"></div>
 </div></section>
-<section data-page="home" style="text-align:center;padding:64px 20px 8px"><div class=badge>🇮🇩 Database bisnis Indonesia</div><h1>Cari pelanggan bisnis,<br><span>langsung dapat kontaknya.</span></h1><p class=sub>Ketik kategori dan kota, dapat email dan WhatsApp bisnisnya. Mulai gratis.</p><p><a href=/search style="background:#1a73e8;color:#fff;text-decoration:none;padding:15px 34px;border-radius:999px;font-weight:700;display:inline-block">Mulai Cari Lead</a> <a href=/pricing style="color:#1a73e8;font-weight:700;text-decoration:none;padding:15px 10px;display:inline-block">Lihat Harga</a></p><img src=/hero.webp alt="Bisnis UMKM di peta" style="width:100%;max-width:760px;border-radius:20px;margin-top:36px;box-shadow:0 20px 50px rgba(60,64,67,.15)"></section>
+<section data-page="home" class=homehero><div class=wrap><div>
+<div class=badge>🇮🇩 Database bisnis Indonesia · data langsung dari web</div>
+<h1>Cari pelanggan bisnis,<br><span>langsung dapat kontaknya.</span></h1>
+<p class=sub>Ketik kategori dan kota. LeadFinder menemukan bisnisnya, lalu mengambil email dan WhatsApp mereka. Kamu tinggal chat dan tawarkan.</p>
+<p class=ctarow><a class=ctamain href=/search>Mulai Cari Lead</a><a class=ctaghost href=/pricing>Lihat Harga →</a></p>
+<p class=trustline>✓ Gratis 3 pencarian/hari &nbsp;·&nbsp; ✓ Tanpa kartu kredit &nbsp;·&nbsp; ✓ Bayar QRIS mulai Rp7.000</p>
+</div>
+<div class=mock aria-label="Contoh hasil pencarian LeadFinder">
+<div class=bar><i></i><i></i><i></i></div>
+<div class=mocksearch>klinik gigi Jakarta <b>Cari Lead</b></div>
+<div class=lead><div><b>Smile Lab Dental</b><small>Jakarta Selatan · email + WhatsApp</small></div><span class=pillwa>Chat WhatsApp</span></div>
+<div class=lead><div><b>SATU Dental</b><small>Jakarta · email + WhatsApp</small></div><span class=pillwa>Chat WhatsApp</span></div>
+<div class=lead><div><b>JSMILE Dental</b><small>Jakarta · WhatsApp</small></div><span class=pillwa>Chat WhatsApp</span></div>
+<div class=quota><span>20 bisnis ditemukan</span><span>Kuota bulan ini: <b>tersisa 287</b></span></div>
+</div>
+</div></section>
 <main><details id=memberbox style="display:none"><summary>Login / Daftar akun</summary>
 <p>Daftar sekali dengan email dan password, lalu login di HP mana pun. Setelah bayar dan aktivasi, akunmu otomatis jadi member.</p>
 <div class=member><input id=accemail type=email placeholder="Email"><input id=accpw type=password placeholder="Password (min. 6 karakter)"></div>
@@ -88,19 +146,20 @@ body[data-route=search] h1{font-size:32px}body[data-route=search] .hero{padding:
 <div id=hist></div>
 <div class=tools id=tools><button onclick="filterRes('all')">Semua</button><button onclick="filterRes('wa')">Ada WhatsApp</button><button onclick="filterRes('email')">Ada Email</button><button onclick="copyWA()">Salin nomor WA</button><a id=csv href=#>Download CSV</a></div>
 <div id=o></div>
-<section data-page="home" style="margin:64px 0"><h2 style="font-size:30px;letter-spacing:-.02em;margin:0 0 20px">Cara pakainya</h2>
+<section data-page="home" class=warmpanel style="margin:64px 0"><h2 style="font-size:30px;letter-spacing:-.02em;margin:0 0 20px">Cara pakainya</h2>
 <div class=features style="margin:0">
 <div class=feat><b>1</b><span><strong>Daftar gratis</strong><br>Email dan password, 10 detik.</span></div>
 <div class=feat><b>2</b><span><strong>Cari bisnis</strong><br>Ketik kategori dan kota, misalnya “klinik gigi Jakarta”.</span></div>
 <div class=feat><b>3</b><span><strong>Chat langsung</strong><br>Klik tombol WhatsApp, pesan pembuka sudah siap.</span></div>
 </div></section>
 
-<section data-page="home" style="margin:0 0 8px"><h2 style="font-size:30px;letter-spacing:-.02em;margin:0 0 6px">Contoh hasil pencarian</h2>
-<p style="color:#5f6368;margin:0 0 20px">Satu pencarian “klinik gigi Jakarta” menghasilkan kartu seperti ini, siap dihubungi.</p>
-<div class=grid>
-<div class=card><b>Smile Lab Dental Jakarta</b><span class=web>Jakarta Selatan · website bisnis</span><div class=actions><span class=wa style="text-decoration:none;font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px">Chat WhatsApp</span><span class=mail style="font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px">Email</span></div><small>Klinik gigi dengan layanan ortodonti dan implan di Jakarta Selatan.</small></div>
-<div class=card><b>SATU Dental</b><span class=web>Jakarta · website bisnis</span><div class=actions><span class=wa style="font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px">Chat WhatsApp</span><span class=mail style="font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px">Email</span></div><small>Jaringan klinik gigi modern, beberapa cabang di Jakarta.</small></div>
-<div class=card><b>JSMILE Dental</b><span class=web>Jakarta · website bisnis</span><div class=actions><span class=wa style="font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px">Chat WhatsApp</span></div><small>Klinik gigi keluarga, buka setiap hari termasuk akhir pekan.</small></div>
+<section data-page="home" style="margin:0 0 8px"><h2 style="font-size:30px;letter-spacing:-.02em;margin:0 0 6px">Buat siapa?</h2>
+<p style="color:#5f6368;margin:0 0 20px">Kalau pelangganmu adalah bisnis lain, LeadFinder menghemat jam-jam googling manual.</p>
+<div class=usegrid>
+<div class=usecard><span class=ic>🎨</span><b>Freelancer</b><span>Desainer, copywriter, jasa website: temukan UMKM di kotamu yang belum punya website bagus, langsung chat pemiliknya.</span></div>
+<div class=usecard><span class=ic>📈</span><b>Agency &amp; marketing</b><span>Bangun daftar prospek per kategori dan kota dalam menit, export CSV untuk tim sales.</span></div>
+<div class=usecard><span class=ic>🤝</span><b>Sales B2B</b><span>Supplier, distributor, jasa servis: sasar bisnis yang tepat, bukan nomor acak dari grup WhatsApp.</span></div>
+<div class=usecard><span class=ic>🏪</span><b>Pemilik usaha</b><span>Cari mitra, reseller, atau pelanggan grosir di kota lain tanpa keliling satu-satu.</span></div>
 </div>
 <p style="text-align:center;margin:28px 0 0"><a href=/search style="background:#1a73e8;color:#fff;text-decoration:none;padding:15px 34px;border-radius:999px;font-weight:600;display:inline-block">Coba Cari Gratis</a></p></section>
 <section data-page="home" class=features>
@@ -116,33 +175,22 @@ body[data-route=search] h1{font-size:32px}body[data-route=search] .hero{padding:
 <div class="feat plancard" data-plan=lite onclick="pickPlan('lite')" style="cursor:pointer"><span style="font-weight:800;color:#64748b">Lite</span><p style="color:#5f6368">Buat yang baru mulai cari pelanggan.</p><b>Rp7.000</b><span style="color:#5f6368">/bulan</span><hr style="border:0;border-top:1px solid #e8eaed;margin:16px 0"><span><strong>Mencakup Free, dan:</strong><br>100 pencarian / bulan<br>10 lead lengkap<br>Email &amp; WhatsApp<br>Tanpa export CSV</span><div class=cta><button onclick="event.stopPropagation();choosePlan('lite')">Pilih Lite</button></div></div>
 <div class="feat plancard" data-plan=plus onclick="pickPlan('plus')" style="cursor:pointer;border:2px solid #1a73e8;position:relative"><span style="position:absolute;top:-12px;left:20px;background:#1a73e8;color:#fff;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px">POPULER</span><span style="font-weight:800;color:#1a73e8">Plus</span><p style="color:#5f6368">Buat jualan aktif tiap minggu.</p><b>Rp14.000</b><span style="color:#5f6368">/bulan</span><hr style="border:0;border-top:1px solid #e8eaed;margin:16px 0"><span><strong>Mencakup Lite, dan:</strong><br>300 pencarian / bulan<br>20 lead lengkap<br>Export CSV<br>Salin semua nomor WA</span><div class=cta><button onclick="event.stopPropagation();choosePlan('plus')">Pilih Plus</button></div></div>
 <div class="feat plancard" data-plan=pro onclick="pickPlan('pro')" style="cursor:pointer"><span style="font-weight:800;color:#64748b">Pro</span><p style="color:#5f6368">Kuota terbesar, termurah per pencarian.</p><b>Rp20.000</b><span style="color:#5f6368">/bulan</span><hr style="border:0;border-top:1px solid #e8eaed;margin:16px 0"><span><strong>Mencakup Plus, dan:</strong><br>1.000 pencarian / bulan<br>20 lead lengkap<br>Export CSV + salin WA<br>Pencarian ulang gratis 24 jam</span><div class=cta><button onclick="event.stopPropagation();choosePlan('pro')">Pilih Pro</button></div></div>
-</div><div id=plandetail style="background:#fff;border:1px solid #e8eaf2;border-radius:18px;padding:26px;margin-top:16px"></div>
-<script>
-const PLANS={
-free:{name:'Free — Rp0',feats:['3 pencarian per hari','3 pratinjau bisnis per pencarian','Nama bisnis dan website saja','Kontak email & WhatsApp disembunyikan','Tanpa export CSV','Cocok buat coba-coba']},
-lite:{name:'Lite — Rp7.000/bulan',feats:['100 pencarian per bulan','10 lead lengkap per pencarian','Email & WhatsApp terbuka','Tombol Chat WhatsApp siap pakai','Filter Ada WhatsApp / Ada Email','Tanpa export CSV']},
-plus:{name:'Plus — Rp14.000/bulan',feats:['300 pencarian per bulan','20 lead lengkap per pencarian','Email & WhatsApp terbuka','Export CSV','Salin semua nomor WhatsApp sekaligus','Filter dan riwayat pencarian']},
-pro:{name:'Pro — Rp20.000/bulan',feats:['1.000 pencarian per bulan','20 lead lengkap per pencarian','Semua fitur Plus','Export CSV + salin semua nomor WA','Pencarian ulang gratis dalam 24 jam','Kuota paling besar, harga per pencarian termurah']}};
+</div><script>
 function pickPlan(p){
  document.querySelectorAll('.plancard').forEach(c=>c.style.outline=c.dataset.plan===p?'3px solid #1a73e8':'none');
- const d=PLANS[p];
- document.getElementById('plandetail').innerHTML='<h3 style="margin:0 0 14px;font-size:22px">'+d.name+'</h3><ul style="margin:0;padding-left:20px;line-height:2;color:#334155">'+d.feats.map(f=>'<li>'+f+'</li>').join('')+'</ul>'+(p==='free'?'<p style="color:#64748b;margin:16px 0 0">Langsung pakai, tidak perlu bayar.</p>':'<button onclick="choosePlan(\''+p+'\')" style="margin-top:18px;background:#16a34a;color:#fff;border:0;border-radius:12px;padding:14px 26px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit">Pilih plan ini</button>');
+ var sel=document.getElementById('payplan');
+ if(sel&&p!=='free'){sel.value=p;var sp=document.getElementById('selectedplan');if(sp)sp.textContent='Plan dipilih: '+sel.options[sel.selectedIndex].text}
 }
-function choosePlan(p){document.getElementById('payplan').value=p;document.querySelector('.price').scrollIntoView({behavior:'smooth'})}
+function choosePlan(p){pickPlan(p);document.querySelector('.price').scrollIntoView({behavior:'smooth'})}
 pickPlan('plus');
 </script>
-</section>
-<section data-page="pricing" style="margin:56px 0"><h2 style="font-size:28px;text-align:center;margin:0 0 24px">Pertanyaan umum</h2>
-<details><summary>Bagaimana cara bayarnya?</summary><p>Pilih plan, scan QRIS DANA Bisnis, lalu konfirmasi dengan nama pengirim dan bukti bayar. Setelah terverifikasi, akunmu aktif dan email aktivasi dikirim otomatis.</p></details>
-<details><summary>Berapa lama aktivasi?</summary><p>Setelah pembayaran terverifikasi. Kamu dapat notifikasi email begitu aktif, tidak perlu input kode berulang kali.</p></details>
-<details><summary>Apa beda Free dan berbayar?</summary><p>Free cuma pratinjau 3 bisnis tanpa kontak, 3 pencarian per hari. Plan berbayar membuka email dan WhatsApp, kuota jauh lebih besar, Plus dan Pro dapat export CSV.</p></details>
-<details><summary>Bisa berhenti kapan saja?</summary><p>Bisa. Plan berlaku 30 hari, tidak ada perpanjangan otomatis yang memotong saldo.</p></details>
 </section>
 <section data-page="pricing" class=price>
 <div><h2>Berlangganan</h2><p style="color:#5f6368;line-height:1.7">Pilih plan kamu, bayar QRIS, konfirmasi, akunmu aktif setelah terverifikasi. Kode aktivasi juga dikirim ke email.</p></div>
 <div class=paybox>
+<p id=selectedplan style="margin:0 0 14px;font-weight:700;color:#1a73e8">Plan dipilih: Plus — Rp14.000 · 300 pencarian</p>
 <input id=payemail type=email placeholder="Email kamu">
-<select id=payplan style="width:100%;border:1px solid #d7dce8;border-radius:12px;padding:14px 15px;margin-bottom:10px;font-size:15px;font-family:inherit;background:#fff">
+<select id=payplan onchange="pickPlan(this.value)" style="width:100%;border:1px solid #d7dce8;border-radius:12px;padding:14px 15px;margin-bottom:10px;font-size:15px;font-family:inherit;background:#fff">
 <option value=lite>Lite — Rp7.000 · 100 pencarian</option>
 <option value=plus selected>Plus — Rp14.000 · 300 pencarian</option>
 <option value=pro>Pro — Rp20.000 · 1.000 pencarian</option></select>
@@ -153,7 +201,13 @@ pickPlan('plus');
 <label style="display:block;font-size:14px;color:#475569;margin-bottom:12px">Upload bukti bayar <input id=payproof type=file accept="image/*"></label>
 <a class=bigbtn href=# onclick="confirmPay(event)">Sudah Bayar, Konfirmasi</a><p class=msg id=confirmmsg></p></div>
 </div></section>
-</main><footer>LeadFinder UMKM — temukan pelanggan, bukan sekadar daftar bisnis.</footer>
+<section data-page="pricing" style="margin:56px 0"><h2 style="font-size:28px;text-align:center;margin:0 0 24px">Pertanyaan umum</h2>
+<details><summary>Bagaimana cara bayarnya?</summary><p>Pilih plan, scan QRIS DANA Bisnis, lalu konfirmasi dengan nama pengirim dan bukti bayar. Setelah terverifikasi, akunmu aktif dan email aktivasi dikirim otomatis.</p></details>
+<details><summary>Berapa lama aktivasi?</summary><p>Setelah pembayaran terverifikasi. Kamu dapat notifikasi email begitu aktif, tidak perlu input kode berulang kali.</p></details>
+<details><summary>Apa beda Free dan berbayar?</summary><p>Free cuma pratinjau 3 bisnis tanpa kontak, 3 pencarian per hari. Plan berbayar membuka email dan WhatsApp, kuota jauh lebih besar, Plus dan Pro dapat export CSV.</p></details>
+<details><summary>Bisa berhenti kapan saja?</summary><p>Bisa. Plan berlaku 30 hari, tidak ada perpanjangan otomatis yang memotong saldo.</p></details>
+</section>
+</main><footer><p style="font-weight:700;color:#202124;font-size:17px;margin:0 0 10px">LeadFinder <span style="color:#1a73e8">UMKM</span></p><p><a href=/home>Home</a><a href=/search>Search</a><a href=/pricing>Pricing</a><a href=/login>Login</a><a href=/register>Register</a></p><p>Temukan pelanggan, bukan sekadar daftar bisnis.</p></footer>
 <script>
 const q=document.getElementById('q'),o=document.getElementById('o'),btn=document.getElementById('btn'),csv=document.getElementById('csv');
 const mememail=document.getElementById('mememail'),memcode=document.getElementById('memcode');
@@ -212,7 +266,7 @@ if(['login','register','setting'].includes(p)){document.querySelector('main').pr
 let bl=document.getElementById('btnlogin'),br=document.getElementById('btnregister'),sw=document.getElementById('authswitch');
 if(p==='login'){br.style.display='none';mb.querySelector('p').textContent='Masuk dengan email dan password akunmu.';sw.innerHTML='Belum punya akun? <a href=/register style="color:#1a73e8;font-weight:600">Daftar gratis</a>'}
 if(p==='register'){bl.style.display='none';mb.querySelector('p').textContent='Daftar sekali dengan email dan password. Gratis, langsung bisa coba cari lead.';sw.innerHTML='Sudah punya akun? <a href=/login style="color:#1a73e8;font-weight:600">Login</a>'}
-if(p==='setting'){br.style.display='none';mb.querySelector('p').textContent='Login untuk melihat status member dan sisa kuota. Ganti akun lewat tombol Ganti akun setelah login.'}}
+if(p==='setting'){br.style.display='none';bl.textContent='Lihat Status Akun';mb.querySelector('p').textContent='Login untuk melihat status member dan sisa kuota. Ganti akun lewat tombol Ganti akun setelah login.'}}
 })();
 (function(){let p=location.pathname;
 
