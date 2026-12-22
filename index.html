@@ -39,7 +39,7 @@ summary{cursor:pointer;font-weight:800}details p{color:#64748b;font-size:14px}
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:64px 0}
 .feat{background:#fff;border:1px solid #e8eaf2;border-radius:18px;padding:26px}.feat b{font-size:34px;color:#4f46e5;display:block;letter-spacing:-.02em}.feat span{color:#52607a}
 .price{background:linear-gradient(135deg,#111827,#1e1b4b);color:#fff;border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:36px;box-shadow:0 30px 70px rgba(17,24,39,.3)}
-@media(max-width:760px){.price{grid-template-columns:1fr;padding:28px}.search{flex-direction:column}.search button{padding:15px}.hero{padding:48px 20px 40px}}
+@media(max-width:760px){.price{grid-template-columns:1fr;padding:28px}.search{flex-direction:column}.search button{padding:15px}.hero{padding:48px 20px 40px}.nav{padding:12px 16px;flex-direction:column;gap:10px}.nav nav{justify-content:center;gap:12px!important}.plancard{min-height:0!important}main{padding:8px 16px 60px}}
 .price h2{margin:0 0 10px;font-size:32px}.amount{font-size:50px;font-weight:800;letter-spacing:-.02em}.amount small{font-size:16px;color:#a5b4fc}
 .price ul{color:#c7d2fe;line-height:2;padding-left:20px;font-size:16px}
 .paybox{background:#fff;color:#0b1220;border-radius:20px;padding:26px}
@@ -58,7 +58,7 @@ body[data-route=login] #memberbox,body[data-route=register] #memberbox,body[data
 <a href=/setting style="background:none;color:#334155;box-shadow:none;padding:8px 4px">Setting</a>
 <a href=/login style="background:#fff;color:#4f46e5;box-shadow:none;border:1px solid #e0e7ff">Login</a>
 <a href=/register>Register</a></nav></div></header>
-<section class=hero data-page="home search"><div class=inner><div class=badge>🇮🇩 Database bisnis Indonesia · data langsung dari web</div>
+<section class=hero data-page="search"><div class=inner><div class=badge>🇮🇩 Database bisnis Indonesia · data langsung dari web</div>
 <h1>Cari pelanggan bisnis,<br><span>langsung dapat kontaknya.</span></h1>
 <p class=sub>Ketik kategori dan kota. LeadFinder menemukan bisnisnya, lalu mengambil email dan WhatsApp mereka. Kamu tinggal chat dan tawarkan.</p>
 <form class=search onsubmit="go(event)"><input id=q placeholder="Contoh: klinik gigi Jakarta" required><button id=btn>Cari Lead</button></form>
@@ -74,6 +74,7 @@ body[data-route=login] #memberbox,body[data-route=register] #memberbox,body[data
 <p>Isi email dan kode dari email aktivasi kamu. Tersimpan di browser ini, cukup sekali. Tanpa kode, hasil hanya pratinjau 3 bisnis tanpa kontak.</p>
 <div class=member><input id=mememail type=email placeholder="Email member"><input id=memcode placeholder="Kode akses" style="text-transform:uppercase"></div></details></details>
 </div></section>
+<section data-page="home" style="text-align:center;padding:64px 20px 8px"><div class=badge>🇮🇩 Database bisnis Indonesia</div><h1>Cari pelanggan bisnis,<br><span>langsung dapat kontaknya.</span></h1><p class=sub>Ketik kategori dan kota, dapat email dan WhatsApp bisnisnya. Mulai gratis.</p><p><a href=/search style="background:linear-gradient(90deg,#4f46e5,#7c3aed);color:#fff;text-decoration:none;padding:15px 34px;border-radius:13px;font-weight:800;display:inline-block">Mulai Cari Lead</a> <a href=/pricing style="color:#4f46e5;font-weight:800;text-decoration:none;padding:15px 10px;display:inline-block">Lihat Harga</a></p></section>
 <main><div id=hist></div>
 <div class=tools id=tools><button onclick="filterRes('all')">Semua</button><button onclick="filterRes('wa')">Ada WhatsApp</button><button onclick="filterRes('email')">Ada Email</button><button onclick="copyWA()">Salin nomor WA</button><a id=csv href=#>Download CSV</a></div>
 <div id=o></div>
@@ -119,10 +120,10 @@ pickPlan('plus');
 <input id=payemail type=email placeholder="Email kamu">
 <select id=payplan style="width:100%;border:1px solid #d7dce8;border-radius:12px;padding:14px 15px;margin-bottom:10px;font-size:15px;font-family:inherit;background:#fff">
 <option value=lite>Lite — Rp7.000 · 100 pencarian</option>
-<option value=plus>Plus — Rp14.000 · 300 pencarian</option>
-<option value=pro selected>Pro — Rp20.000 · 1.000 pencarian</option></select>
+<option value=plus selected>Plus — Rp14.000 · 300 pencarian</option>
+<option value=pro>Pro — Rp20.000 · 1.000 pencarian</option></select>
 <a class=bigbtn href=# onclick="showQris(event)">Bayar QRIS</a><p class=msg id=paymsg></p>
-<div id=qrisbox><img id=qrisimg src=/qris-pro.jpg alt="QRIS DANA Bisnis">
+<div id=qrisbox><img id=qrisimg src=/qris-plus.jpg alt="QRIS DANA Bisnis">
 <p class=msg>Scan QRIS, bayar sesuai nominal plan yang dipilih, lalu konfirmasi di bawah.</p>
 <input id=paynama placeholder="Nama pengirim (sesuai e-wallet/bank)">
 <label style="display:block;font-size:14px;color:#475569;margin-bottom:12px">Upload bukti bayar <input id=payproof type=file accept="image/*"></label>
@@ -172,7 +173,7 @@ try{let r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/j
 if(!d.ok){m.textContent=d.error||'Gagal.';return}
 localStorage.setItem('lf_email',d.email);mememail.value=d.email;document.getElementById('payemail').value=d.email;
 if(d.active){localStorage.setItem('lf_code',d.code);memcode.value=d.code;memberUI();m.textContent='Login berhasil, member aktif. Sisa kuota '+d.quota+'.'}
-else m.textContent='Akun siap. Bayar QRIS di bawah dengan email yang sama, setelah aktivasi kamu otomatis jadi member.'}
+else m.innerHTML='Akun siap. <a href=/pricing>Bayar QRIS di halaman Pricing</a> dengan email yang sama, setelah aktivasi kamu otomatis jadi member.'}
 catch(e){m.textContent='Gagal, coba lagi.'}}
 const accemail=document.getElementById('accemail'),accpw=document.getElementById('accpw');
 function toggleLogin(e){e.preventDefault();let b=document.getElementById('memberbox');b.style.display=b.style.display==='none'?'block':'none';b.open=true;b.scrollIntoView({behavior:'smooth'})}
@@ -180,7 +181,7 @@ renderHist();
 (function(){let p=location.pathname.replace('/','')||'home';document.body.dataset.route=p;
 document.querySelectorAll('[data-page]').forEach(el=>{el.style.display=el.dataset.page.split(' ').includes(p)?'':'none'});
 let mb=document.getElementById('memberbox');
-if(['login','register','setting'].includes(p)){document.querySelector('main').prepend(mb);mb.style.display='block';mb.open=true;document.querySelector('.hero').style.display='none'}
+if(['login','register','setting'].includes(p)){document.querySelector('main').prepend(mb);mb.style.display='block';mb.open=true;document.querySelector('.hero').style.display='none';let t={login:'Login akun',register:'Daftar akun gratis',setting:'Setting akun'}[p];mb.querySelector('summary').textContent=t;if(p==='setting')mb.querySelector('p').textContent='Login untuk melihat status member dan sisa kuota. Ganti akun lewat tombol Ganti akun setelah login.'}
 })();
 (function(){let p=location.pathname;
 if(p==='/pricing')document.getElementById('harga').scrollIntoView();
