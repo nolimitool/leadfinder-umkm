@@ -54,6 +54,9 @@ body[data-route=login] #memberbox,body[data-route=register] #memberbox,body[data
 #menu{display:none;position:absolute;top:60px;right:16px;background:#fff;border:1px solid #dadce0;border-radius:16px;box-shadow:0 8px 28px rgba(60,64,67,.2);padding:10px;flex-direction:column;min-width:200px;z-index:20}
 #menu.open{display:flex}#menu a{display:block;padding:12px 16px}
 header{position:sticky}
+body[data-route=search] h1{font-size:32px}body[data-route=search] .hero{padding:36px 20px 24px}
+#memberbox summary{list-style:none}#memberbox summary::-webkit-details-marker{display:none}
+#memberbox button{width:100%}
 </style></head><body>
 <header><div class=nav><div class=logo>LeadFinder <span>UMKM</span></div><button id=burger onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu" style="background:none;border:0;font-size:26px;cursor:pointer;color:#202124;padding:6px 10px;margin-left:auto">☰</button><nav id=menu>
 <a href=/home>Home</a>
