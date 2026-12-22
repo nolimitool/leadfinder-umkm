@@ -77,7 +77,7 @@ def leads(q):
     q=q.strip()[:120]
     hit=CACHE.get(q.lower())
     if hit and time.time()-hit[0]<CACHE_TTL: return hit[1]
-    res=ctx("/search",{"query":q+" kontak email whatsapp"})["results"]
+    res=ctx("/search",{"query":q+" contact email whatsapp phone"})["results"]
     out=[]
     for r in res[:20]:
         item={"nama":r.get("title",""),"website":r.get("url",""),"deskripsi":r.get("description",""),"email":"","whatsapp":""}
@@ -85,7 +85,7 @@ def leads(q):
             md=ctx("/web/scrape",{"url":r["url"],"formats":{"markdown":True}})
             text=json.dumps(md)
             m=re.search(r"[\w.+-]+@[\w-]+\.[\w.]+",text); item["email"]=m.group(0) if m else ""
-            w=re.search(r"(?:wa\.me/|whatsapp[^0-9]{0,20})(\+?62[0-9]{8,14}|08[0-9]{8,13})",text,re.I)
+            w=re.search(r"(?:wa\.me/|whatsapp[^0-9]{0,20})(\+?[0-9][0-9 \-]{7,16}[0-9])",text,re.I)
             if w:
                 num=w.group(1).lstrip("+")
                 item["whatsapp"]="62"+num[1:] if num.startswith("0") else num
